@@ -54,7 +54,7 @@ function renderSide() {
   $('#socials').innerHTML = socialList().map(s =>
     `<a${linkAttrs(s.url)} aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.icon)}</a>`).join('');
   $('#side-loc').innerHTML = p.location ? `${icon('pin')}<span>${esc(p.location)}</span>` : '';
-  $('#foot').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>${socialList().filter(s => !s.url.startsWith('mailto')).map(s => `<a${linkAttrs(s.url)}>${esc(s.label)}</a>`).join(' &nbsp; ')}</span>`;
+  $('#foot').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(p.name)}</span>`;
 }
 
 /* publications */
