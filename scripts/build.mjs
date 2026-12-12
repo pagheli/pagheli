@@ -130,7 +130,8 @@ function bibtex(p) {
   if (p.doi) f.push(['doi', p.doi]);
   if (p.arxiv && p.type === 'preprint') f.push(['eprint', p.arxiv], ['archivePrefix', 'arXiv']);
   const kind = { journal: 'article', conference: 'inproceedings', thesis: 'phdthesis' }[p.type] || 'misc';
-  return `@${kind}{${last}${p.year}${word},\n${f.map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`;
+  // LaTeX needs & escaped in BibTeX fields
+  return `@${kind}{${last}${p.year}${word},\n${f.map(([k, v]) => `  ${k} = {${String(v).replace(/&/g, '\\&')}}`).join(',\n')}\n}`;
 }
 function pubCard(p, id, base) {
   const main = p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : '';
@@ -285,7 +286,7 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   const base = '../';
   const R = D.resume, L = P.links || {};
   // right-column lists: name on one line, place and date in grey below
-  const dated = (head, items) => items?.length ? `<div><h3>${head}</h3><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></div>` : '';
+  const dated = (head, items) => items?.length ? `<section class="sec"><div class="sec-head"><h2>${head}</h2></div><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></section>` : '';
   const tl = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`;
   add('resume/', {
     title: `Resume | ${P.name}`,
@@ -298,13 +299,15 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
     <section><div class="sec-head"><h2>Experience</h2></div><ul class="tl">${R.experience.map(tl).join('')}</ul></section>
     <section class="sec"><div class="sec-head"><h2>Education</h2></div><ul class="tl">${R.education.map(tl).join('')}</ul></section>
   </div>
-  <div class="skills">
-    <div class="sec-head"><h2>Skills</h2></div>
-    ${R.skills.map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
+  <div>
+    <section class="skills">
+      <div class="sec-head"><h2>Skills</h2></div>
+      ${R.skills.map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
+    </section>
     ${dated('Talks and events', R.events)}
     ${dated('Certificates', R.certificates)}
     ${dated('Service', R.service)}
-    <div><h3>Profiles</h3><div class="cv-links">${socials().map(s => `<a class="btn"${link(s.url, base)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></div>
+    <section class="sec"><div class="sec-head"><h2>Profiles</h2></div><div class="cv-links">${socials().map(s => `<a class="btn"${link(s.url, base)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></section>
   </div>
 </div>`
   });
