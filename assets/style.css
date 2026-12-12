@@ -4,7 +4,7 @@
    COLOUR three base colours: dark #1E1E1E, light #FFFEFA, teal #0097B2; all other shades are mixes of these
    TYPE Poppins throughout, contrast through weight (300 to 600)
    SPACING one scale (4/8/16/24/48); text runs the full content width like the blocks below it
-   LAYOUT fixed 288px sidebar + feed column up to 860px; under 900px the sidebar becomes a sticky top bar with a scrolling tab row */
+   LAYOUT two columns centred in a 1240px frame: a 288px sidebar card and the feed; equal outer margins left and right; under 900px the sidebar becomes a sticky top bar */
 
 :root{
   color-scheme:light dark;
@@ -38,8 +38,8 @@ a{color:inherit}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* shell: sidebar items share one left edge (avatar, nav icons, socials) */
-.shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom,0px));padding-left:max(var(--s4),env(safe-area-inset-left,0px));background:var(--side);border-right:1px solid var(--line);overflow-y:auto}
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;max-width:1240px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
+.side{position:sticky;top:var(--s5);height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
 .me{display:flex;align-items:center;gap:var(--s3);text-decoration:none}
 .avatar{width:48px;height:48px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:var(--fs-body);letter-spacing:.02em;flex:none;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -59,8 +59,8 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;str
 .side-loc svg.ic{width:16px;height:16px}
 
 /* main */
-.main{padding-block:var(--s5) var(--s4);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));outline:none}
-.view,.foot{max-width:860px}
+.main{outline:none}
+.view,.foot{max-width:none}
 .loading,.error{color:var(--muted)}
 h1{font-weight:600;font-size:var(--fs-title);line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--s3)}
 h2{font-weight:600;font-size:var(--fs-head);line-height:1.25;letter-spacing:-.01em;margin:0}
@@ -196,8 +196,8 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 
 /* narrow: sidebar becomes a top bar */
 @media (max-width:900px){
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--side) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:visible}
+  .shell{display:block;max-width:none;padding:0}
+  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--side) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:visible}
   .me{gap:12px}
   .avatar{width:36px;height:36px;border-radius:10px;font-size:var(--fs-small)}
   .nav{flex-direction:row;overflow-x:auto;gap:2px;margin:0 -16px;padding:0 16px var(--s2);scrollbar-width:none}
@@ -206,7 +206,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
   .nav a svg.ic{width:18px;height:18px}
   .nav .count{display:none}
   .side-foot{display:none}
-  .main{padding-top:var(--s4)}
+  .main{padding:var(--s4) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s4) max(5vw,16px,env(safe-area-inset-left,0px))}
 }
 @media (max-width:640px){
   .grid2,.cv-grid{grid-template-columns:minmax(0,1fr)}
