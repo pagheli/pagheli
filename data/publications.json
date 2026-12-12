@@ -1,6 +1,7 @@
 [
   {
     "title": "Pull-Based Query Scheduling for Goal-Oriented Semantic Communication",
+    "summary": "A hub decides which sensing agents to query so that several actuation agents, each with its own goal, receive the updates that matter most. With a risk-aware grade-of-effectiveness metric, dynamic-programming and deep reinforcement learning schedulers beat benchmark policies, especially under tight query budgets.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
     "type": "journal",
     "venue": "IEEE Transactions on Communications",
@@ -12,6 +13,7 @@
   },
   {
     "title": "Intent-Based Orchestration in Open RAN: An ns-3 Simulation Framework",
+    "summary": "Presents ib-ORAN, an extensible ns-3 framework for intent-based control in Open RAN that connects external RIC components with fine-grained dApps. An intent-based scheduling dApp raises the new Intent Satisfaction Score while using far fewer radio resources, at a moderate cost in throughput.",
     "authors": ["Pouya Agheli", "Grégoire Lefebvre"],
     "type": "conference",
     "venue": "Joint European Conference on Networks and Communications & 6G Summit (EuCNC/6G Summit)",
@@ -22,6 +24,7 @@
   },
   {
     "title": "Integrated Push-and-Pull Update Model for Goal-Oriented Effective Communication",
+    "summary": "Combines push- and pull-based updating: the sensing agent decides when to push an update and the actuation agent decides when to query one. Effect-aware policies at both ends outperform push-only and pull-only models, and periodic or probabilistic policies, in both efficiency and effectiveness.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Petar Popovski", "Marios Kountouris"],
     "type": "journal",
     "venue": "IEEE Transactions on Communications",
@@ -33,6 +36,7 @@
   },
   {
     "title": "Learning-Based Multiuser Scheduling in MIMO-OFDM Systems with Hybrid Beamforming",
+    "summary": "Downlink user scheduling for mmWave MIMO-OFDM with hybrid beamforming, maximizing proportional fairness with a limited number of RF chains. Analog beams are assigned on a long timescale and users on a short one; greedy, sorting and learning-based schedulers map the trade-off between performance and complexity.",
     "authors": ["Pouya Agheli", "Tugce Kobal", "François Durand", "Matthew Andrews"],
     "type": "conference",
     "venue": "Joint European Conference on Networks and Communications & 6G Summit (EuCNC/6G Summit)",
@@ -42,6 +46,7 @@
   },
   {
     "title": "Optimizing Effectiveness-Aware Information Exchange for Goal-Oriented Semantic Communication",
+    "summary": "How status update systems can send only the information that serves the receiver's goal. Introduces a grade-of-effectiveness metric and applies it to push-based filtering and source coding, pull-based query control and scheduling, and an integrated push-and-pull model, for single and multiple agents.",
     "authors": ["Pouya Agheli"],
     "type": "thesis",
     "venue": "PhD thesis, Sorbonne Université (EURECOM)",
@@ -51,6 +56,7 @@
   },
   {
     "title": "Goal-Oriented Multiple Access Connectivity for Networked Intelligent Systems",
+    "summary": "A multiple access scheme in which each sensing agent decides on its own whether an update is useful enough to send. With optimal activation probabilities and decision thresholds, this decentralized scheme reaches at least 92% of the optimal performance.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
     "type": "journal",
     "venue": "IEEE Communications Letters",
@@ -62,6 +68,7 @@
   },
   {
     "title": "Semantic Filtering and Source Coding in Distributed Wireless Monitoring Systems",
+    "summary": "Sensors filter status updates by goal-dependent importance before sending them to monitors with different goals. The paper derives optimal codeword lengths and an error-control scheme that retransmits or drops packets by their significance, improving the timely delivery of important updates.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
     "type": "journal",
     "venue": "IEEE Transactions on Communications",
@@ -72,6 +79,7 @@
   },
   {
     "title": "Effective Communication: When to Pull Updates?",
+    "summary": "A controller decides at each slot whether to query an update, predicting how the source is evolving and how useful the update would be for the goal. The resulting query policy is more effective than periodic and probabilistic querying across a wide range of query rates.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Petar Popovski", "Marios Kountouris"],
     "type": "conference",
     "venue": "IEEE International Conference on Communications (ICC)",
@@ -83,6 +91,7 @@
   },
   {
     "title": "Cognitive RF-FSO Fronthaul Assignment in Cell-Free and User-Centric mMIMO Networks",
+    "summary": "Uplink energy efficiency of cell-free and user-centric massive MIMO networks whose access points connect over RF and free-space optical fronthaul. A cognitive RF–FSO fronthaul assignment with optimal power allocation reaches up to 198% higher energy efficiency under misalignment and bad weather.",
     "authors": ["Pouya Agheli", "Mohammad Javad Emadi", "Hamzeh Beyranvand"],
     "type": "journal",
     "venue": "IEEE Transactions on Mobile Computing",
@@ -93,6 +102,7 @@
   },
   {
     "title": "High-Speed Trains Access Connectivity Through RIS-Assisted FSO Communications",
+    "summary": "Broadband access for high-speed trains over free-space optical links assisted by reconfigurable intelligent surfaces. Compared with relay-assisted FSO access, it gives up to about 63% higher data rates and 446% wider coverage per base station, cutting the number of base stations needed by up to 98%.",
     "authors": ["Pouya Agheli", "Hamzeh Beyranvand", "Mohammad Javad Emadi"],
     "type": "journal",
     "venue": "IEEE/OSA Journal of Lightwave Technology",
@@ -103,6 +113,7 @@
   },
   {
     "title": "Semantics-Aware Source Coding in Status Update Systems",
+    "summary": "A transmitter filters status updates by semantic importance and encodes only a fraction of the least frequent realizations of the observed process. Optimal codeword lengths maximize a semantics-aware utility under a length cost, and filtering improves the timely delivery of important updates.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
     "type": "conference",
     "venue": "IEEE International Conference on Communications Workshops (ICC Workshops)",
@@ -114,6 +125,7 @@
   },
   {
     "title": "Semantic Source Coding for Two Users with Heterogeneous Goals",
+    "summary": "One source sends status updates to two monitors with different goals, where some realizations matter to both and others to only one. Semantic filtering followed by optimal codeword lengths maximizes a weighted sum of the monitors' utilities and improves timely delivery.",
     "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
     "type": "conference",
     "venue": "IEEE Global Communications Conference (GLOBECOM)",
@@ -124,6 +136,7 @@
   },
   {
     "title": "UAV-Assisted Underwater Sensor Networks using RF and Optical Wireless Links",
+    "summary": "Links underwater sensors to a terrestrial access point through an underwater vehicle and a drone, over underwater optical, free-space optical and RF hops. Retro-reflection improves uplink outage probability by about 200% over direct transmission, and a tracking procedure by 480% over poorly aligned links.",
     "authors": ["Pouya Agheli", "Hamzeh Beyranvand", "Mohammad Javad Emadi"],
     "type": "journal",
     "venue": "IEEE/OSA Journal of Lightwave Technology",
@@ -134,6 +147,7 @@
   },
   {
     "title": "Designing Cost- and Energy-Efficient Cell-Free Massive MIMO Network with Fiber and FSO Fronthaul Links",
+    "summary": "A framework for designing the fronthaul of cell-free massive MIMO networks with a mix of optical fiber and free-space optical links. For a given number of access points, it derives the optimal split between fiber and FSO links and the fiber capacity that maximize performance.",
     "authors": ["Pouya Agheli", "Mohammad Javad Emadi", "Hamzeh Beyranvand"],
     "type": "journal",
     "venue": "AUT Journal of Electrical Engineering",
@@ -141,14 +155,5 @@
     "short": "AUT JEE",
     "year": 2021,
     "arxiv": "2011.08511"
-  },
-  {
-    "title": "Performance Analysis of Cell-Free and User-Centric MIMO Networks with Optical Fronthaul and Backhaul Links",
-    "authors": ["Pouya Agheli", "Mohammad Javad Emadi", "Hamzeh Beyranvand"],
-    "type": "preprint",
-    "venue": "arXiv preprint",
-    "short": "arXiv",
-    "year": 2020,
-    "arxiv": "2011.06680"
   }
 ]

@@ -140,10 +140,11 @@ function pubCard(p, id, base) {
     p.code && `<a class="act"${link(p.code, base)}>${icon('github')}Code</a>`,
     `<button class="act" type="button" data-bib aria-controls="bib-${id}" aria-expanded="false">${icon('copy')}BibTeX</button>`
   ].filter(Boolean).join('');
-  const q = [p.title, p.venue, p.short, ...p.authors].join(' ').toLowerCase();
+  const q = [p.title, p.summary, p.venue, p.short, ...p.authors].join(' ').toLowerCase();
   return `<article class="card" data-type="${esc(p.type)}" data-q="${esc(q)}">
   <div class="card-top"><span class="badge b-${esc(p.type)}">${TYPES[p.type] || esc(p.type)}</span><span>${esc(p.short)}</span></div>
   <h3>${main ? `<a${link(main)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
+  ${p.summary ? `<p class="summary">${esc(p.summary)}</p>` : ''}
   <p class="authors">${authorsHtml(p.authors)}</p>
   <p class="venue">${esc(venueLine(p))}</p>
   <div class="acts">${acts}</div>
@@ -249,12 +250,12 @@ const add = (path, opts) => pages.push({ path, ...opts });
     description: `Publications by ${P.name}: ${summary}, on semantic communication, intent-based networking, Open RAN and optical wireless networks.`,
     active: 'publications',
     body: `<header class="page-head"><h1>Publications</h1>
-  <p>Journal and conference papers, preprints and my PhD thesis, newest first. Citation counts are on <a${link(P.links.scholar)}>Google Scholar</a>.</p></header>
+  <p>Journal and conference papers and my PhD thesis, newest first. Citation counts are on <a${link(P.links.scholar)}>Google Scholar</a>.</p></header>
 <div class="toolbar">
   <div class="seg" role="group" aria-label="Filter by type">
     ${['all', 'journal', 'conference', 'preprint', 'thesis'].filter(t => counts[t]).map(t => `<button type="button" data-f="${t}" aria-pressed="${t === 'all'}">${t === 'all' ? 'All' : TYPES[t]}<span>${counts[t]}</span></button>`).join('')}
   </div>
-  <input class="search" id="pub-search" type="search" placeholder="Search titles, authors, venues" aria-label="Search publications">
+  <input class="search" id="pub-search" type="search" placeholder="Search titles, topics, authors, venues" aria-label="Search publications">
 </div>
 <div id="pub-list">
 ${years.map(y => `<section class="year"><h2>${y}</h2><div class="feed">
