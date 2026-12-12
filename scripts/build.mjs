@@ -13,7 +13,8 @@ const data = n => JSON.parse(read(`data/${n}.json`));
 
 const D = {
   profile: data('profile'),
-  publications: data('publications').sort((a, b) => b.year - a.year),
+  // newest first: by "month" (YYYY-MM) when given, otherwise by year
+  publications: data('publications').sort((a, b) => String(b.month || b.year).localeCompare(String(a.month || a.year))),
   projects: data('projects'),
   resume: data('resume'),
   news: data('news'),
@@ -250,7 +251,7 @@ const add = (path, opts) => pages.push({ path, ...opts });
     description: `Publications by ${P.name}: ${summary}, on semantic communication, intent-based networking, Open RAN and optical wireless networks.`,
     active: 'publications',
     body: `<header class="page-head"><h1>Publications</h1>
-  <p>Journal and conference papers and my PhD thesis, newest first. Citation counts are on <a${link(P.links.scholar)}>Google Scholar</a>.</p></header>
+  <p>Journal and conference papers and my PhD thesis, newest first.</p></header>
 <div class="toolbar">
   <div class="seg" role="group" aria-label="Filter by type">
     ${['all', 'journal', 'conference', 'preprint', 'thesis'].filter(t => counts[t]).map(t => `<button type="button" data-f="${t}" aria-pressed="${t === 'all'}">${t === 'all' ? 'All' : TYPES[t]}<span>${counts[t]}</span></button>`).join('')}
@@ -287,7 +288,7 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
     title: `Resume | ${P.name}`,
     description: `Short resume of ${P.name}: ${R.experience.slice(0, 3).map(e => `${e.title} at ${e.org}`).join('; ')}.`,
     active: 'resume',
-    body: `<header class="page-head"><h1>Resume</h1><p>A short version. The full history is on <a${link(L.linkedin)}>LinkedIn</a> and the complete publication record on <a${link(L.scholar)}>Google Scholar</a>.</p>
+    body: `<header class="page-head"><h1>Resume</h1><p>A short version.</p>
   ${P.cv ? `<div class="btns"><a class="btn primary"${link(P.cv, base)}>${icon('file')}Download CV (PDF)</a></div>` : ''}</header>
 <div class="cv-grid">
   <div>
