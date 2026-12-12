@@ -1,0 +1,25 @@
+{
+  "experience": [
+    { "title": "Postdoctoral researcher", "org": "Orange Innovation", "place": "Meylan, France", "period": "2025 – now", "text": "Multi-source information fusion for semantic communications (ANR COMSEMA). Coordinator of the ib-ORAN simulator. One filed patent." },
+    { "title": "Visiting researcher", "org": "TU Delft, Networked Systems group", "place": "Delft, Netherlands", "period": "", "text": "One-month visit; started a collaboration on intent-based networking and Open RAN." },
+    { "title": "Research intern", "org": "Nokia Bell Labs", "place": "Cambridge", "period": "2024", "text": "Learning-based multiuser scheduling with hybrid beamforming." },
+    { "title": "Doctoral researcher", "org": "EURECOM", "place": "Sophia Antipolis, France", "period": "2021 – 2025", "text": "Goal-oriented semantic communication, ERC SONATA project." },
+    { "title": "Visiting researcher", "org": "Linköping University", "place": "Linköping, Sweden", "period": "2022", "text": "" },
+    { "title": "Graduate research assistant", "org": "Amirkabir University of Technology", "place": "Tehran, Iran", "period": "2018 – 2021", "text": "Power allocation in C-RAN; led the SDR lab mentorship program." },
+    { "title": "Junior developer", "org": "Saymantech", "place": "Tabriz, Iran", "period": "2018", "text": "IoT PCBs and ARM firmware for LoRaWAN and GSM water metering." }
+  ],
+  "education": [
+    { "title": "PhD", "org": "Sorbonne Université (EURECOM)", "period": "2025", "text": "Thesis: Optimizing Effectiveness-Aware Information Exchange for Goal-Oriented Semantic Communication. Supervisor: Prof. Marios Kountouris." },
+    { "title": "MSc, Electrical Engineering", "org": "Amirkabir University of Technology", "period": "2018 – 2021", "text": "" },
+    { "title": "BSc, Electrical Engineering", "org": "University of Tabriz", "period": "2014 – 2018", "text": "" }
+  ],
+  "skills": [
+    { "group": "Research", "items": ["Semantic communication", "Intent-based networking", "Open RAN", "Scheduling", "Optical wireless"] },
+    { "group": "Software", "items": ["Python", "ns-3", "5G-LENA", "MATLAB", "GNU Radio"] },
+    { "group": "Hardware", "items": ["USRP", "RTL-SDR", "LoRaWAN", "ZigBee", "ARM firmware", "PCB design"] }
+  ],
+  "service": [
+    "Executive committee member, IEEE Iran Section",
+    "Executive member, AIESEC"
+  ]
+}

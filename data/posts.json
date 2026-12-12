@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "networks-that-transmit-what-matters",
+    "title": "What if networks only transmitted what truly matters?",
+    "date": "2026-10-09",
+    "summary": "An article for Orange Hello Future, with Grégoire Lefebvre, on ib-ORAN and intent-aware networks. Available in English and French.",
+    "tags": ["ib-ORAN", "Semantic communication"],
+    "url": "https://hellofuture.orange.com/en/"
+  },
+  {
+    "slug": "how-this-site-works",
+    "title": "Writing a post on this site",
+    "date": "2026-12-12",
+    "summary": "A sample post that shows the Markdown features the blog supports. Delete it from data/posts.json when you publish your first real post.",
+    "tags": ["Meta"],
+    "file": "posts/how-this-site-works.md"
+  }
+]

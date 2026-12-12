@@ -1,0 +1,29 @@
+{
+  "name": "Pouya Agheli",
+  "initials": "PA",
+  "role": "Postdoctoral researcher, Orange Innovation",
+  "location": "Grenoble, France",
+  "photo": "",
+  "email": "",
+  "cv": "",
+  "tagline": "I study how networks can send what the receiver needs for its task, not every bit the sender has. My work spans goal-oriented semantic communication and intent-based control of Open RAN.",
+  "about": [
+    "I am a postdoctoral researcher at Orange Innovation in Meylan, France, working on multi-source information fusion for semantic communications in the ANR COMSEMA project. I also coordinate ib-ORAN, Orange's open-source ns-3 simulator for intent-based Open RAN.",
+    "I received my PhD from Sorbonne Université in 2025 for research done at EURECOM with Prof. Marios Kountouris, on goal-oriented semantic communication for networked intelligent systems. Before that I was a research intern at Nokia Bell Labs and built SDR and IoT hardware in university labs and startups."
+  ],
+  "interests": [
+    "Goal-oriented semantic communication",
+    "Intent-based networking",
+    "Open RAN control (rApps, xApps, dApps)",
+    "Timeliness and value of information",
+    "Scheduling and multiple access",
+    "Optical wireless and fronthaul",
+    "SDR and IoT prototyping"
+  ],
+  "links": {
+    "scholar": "https://scholar.google.com/citations?user=qHbcxvYAAAAJ",
+    "linkedin": "https://www.linkedin.com/in/pouya-agheli",
+    "github": "https://github.com/pagheli",
+    "orcid": "https://orcid.org/0000-0003-3178-0911"
+  }
+}

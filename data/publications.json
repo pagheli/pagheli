@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Pull-Based Query Scheduling for Goal-Oriented Semantic Communication",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
+    "type": "journal",
+    "venue": "IEEE Transactions on Communications",
+    "short": "IEEE TCOM",
+    "year": 2026,
+    "doi": "10.1109/TCOMM.2026.3657444",
+    "arxiv": "2503.06725"
+  },
+  {
+    "title": "Intent-Based Orchestration in Open RAN: An ns-3 Simulation Framework",
+    "authors": ["Pouya Agheli", "Grégoire Lefebvre"],
+    "type": "conference",
+    "venue": "Joint European Conference on Networks and Communications & 6G Summit (EuCNC/6G Summit)",
+    "short": "EuCNC 2026",
+    "year": 2026,
+    "doi": "10.1109/EuCNC/6GSummit68295.2026.11577276",
+    "code": "https://github.com/Orange-OpenSource/ns3-iboran"
+  },
+  {
+    "title": "Integrated Push-and-Pull Update Model for Goal-Oriented Effective Communication",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Petar Popovski", "Marios Kountouris"],
+    "type": "journal",
+    "venue": "IEEE Transactions on Communications",
+    "short": "IEEE TCOM",
+    "year": 2025,
+    "doi": "10.1109/TCOMM.2025.3587033",
+    "arxiv": "2407.14092"
+  },
+  {
+    "title": "Learning-Based Multiuser Scheduling in MIMO-OFDM Systems with Hybrid Beamforming",
+    "authors": ["Pouya Agheli", "Tugce Kobal", "François Durand", "Matthew Andrews"],
+    "type": "conference",
+    "venue": "Joint European Conference on Networks and Communications & 6G Summit (EuCNC/6G Summit)",
+    "short": "EuCNC 2025",
+    "year": 2025,
+    "doi": "10.1109/EuCNC/6GSummit63408.2025.11037174"
+  },
+  {
+    "title": "Optimizing Effectiveness-Aware Information Exchange for Goal-Oriented Semantic Communication",
+    "authors": ["Pouya Agheli"],
+    "type": "thesis",
+    "venue": "PhD thesis, Sorbonne Université (EURECOM)",
+    "school": "Sorbonne Université",
+    "short": "PhD thesis",
+    "year": 2025
+  },
+  {
+    "title": "Goal-Oriented Multiple Access Connectivity for Networked Intelligent Systems",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
+    "type": "journal",
+    "venue": "IEEE Communications Letters",
+    "volume": "28", "number": "8", "pages": "1795–1799",
+    "short": "IEEE CommL",
+    "year": 2024,
+    "doi": "10.1109/LCOMM.2024.3415711",
+    "arxiv": "2401.10614"
+  },
+  {
+    "title": "Semantic Filtering and Source Coding in Distributed Wireless Monitoring Systems",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
+    "type": "journal",
+    "venue": "IEEE Transactions on Communications",
+    "volume": "72", "number": "6", "pages": "3290–3304",
+    "short": "IEEE TCOM",
+    "year": 2024,
+    "arxiv": "2305.11549"
+  },
+  {
+    "title": "Effective Communication: When to Pull Updates?",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Petar Popovski", "Marios Kountouris"],
+    "type": "conference",
+    "venue": "IEEE International Conference on Communications (ICC)",
+    "pages": "183–188",
+    "short": "ICC 2024",
+    "year": 2024,
+    "doi": "10.1109/ICC51166.2024.10622492",
+    "arxiv": "2311.06432"
+  },
+  {
+    "title": "Cognitive RF-FSO Fronthaul Assignment in Cell-Free and User-Centric mMIMO Networks",
+    "authors": ["Pouya Agheli", "Mohammad Javad Emadi", "Hamzeh Beyranvand"],
+    "type": "journal",
+    "venue": "IEEE Transactions on Mobile Computing",
+    "volume": "22", "number": "5", "pages": "2537–2550",
+    "short": "IEEE TMC",
+    "year": 2023,
+    "doi": "10.1109/TMC.2021.3132575"
+  },
+  {
+    "title": "High-Speed Trains Access Connectivity Through RIS-Assisted FSO Communications",
+    "authors": ["Pouya Agheli", "Hamzeh Beyranvand", "Mohammad Javad Emadi"],
+    "type": "journal",
+    "venue": "IEEE/OSA Journal of Lightwave Technology",
+    "volume": "40", "number": "21", "pages": "7084–7094",
+    "short": "JLT",
+    "year": 2022,
+    "arxiv": "2110.12804"
+  },
+  {
+    "title": "Semantics-Aware Source Coding in Status Update Systems",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
+    "type": "conference",
+    "venue": "IEEE International Conference on Communications Workshops (ICC Workshops)",
+    "pages": "169–174",
+    "short": "ICC Workshops 2022",
+    "year": 2022,
+    "doi": "10.1109/ICCWorkshops53468.2022.9814691",
+    "arxiv": "2203.08508"
+  },
+  {
+    "title": "Semantic Source Coding for Two Users with Heterogeneous Goals",
+    "authors": ["Pouya Agheli", "Nikolaos Pappas", "Marios Kountouris"],
+    "type": "conference",
+    "venue": "IEEE Global Communications Conference (GLOBECOM)",
+    "pages": "4983–4988",
+    "short": "GLOBECOM 2022",
+    "year": 2022,
+    "doi": "10.1109/GLOBECOM48099.2022.10001230"
+  },
+  {
+    "title": "UAV-Assisted Underwater Sensor Networks using RF and Optical Wireless Links",
+    "authors": ["Pouya Agheli", "Hamzeh Beyranvand", "Mohammad Javad Emadi"],
+    "type": "journal",
+    "venue": "IEEE/OSA Journal of Lightwave Technology",
+    "volume": "39", "number": "22", "pages": "7070–7082",
+    "short": "JLT",
+    "year": 2021,
+    "arxiv": "2104.13236"
+  },
+  {
+    "title": "Designing Cost- and Energy-Efficient Cell-Free Massive MIMO Network with Fiber and FSO Fronthaul Links",
+    "authors": ["Pouya Agheli", "Mohammad Javad Emadi", "Hamzeh Beyranvand"],
+    "type": "journal",
+    "venue": "AUT Journal of Electrical Engineering",
+    "volume": "53", "number": "2", "pages": "159–170",
+    "short": "AUT JEE",
+    "year": 2021,
+    "arxiv": "2011.08511"
+  },
+  {
+    "title": "Performance Analysis of Cell-Free and User-Centric MIMO Networks with Optical Fronthaul and Backhaul Links",
+    "authors": ["Pouya Agheli", "Mohammad Javad Emadi", "Hamzeh Beyranvand"],
+    "type": "preprint",
+    "venue": "arXiv preprint",
+    "short": "arXiv",
+    "year": 2020,
+    "arxiv": "2011.06680"
+  }
+]
