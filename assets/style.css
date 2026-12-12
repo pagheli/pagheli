@@ -10,14 +10,14 @@
   color-scheme:light dark;
   /* three base colours: dark #1E1E1E, light #FFFEFA, accent #0097B2.
      every other value below is a mix of these (percentages in comments) */
-  --bg:light-dark(#fffefa,#1e1e1e);
+  --bg:light-dark(#f2f1ed,#1e1e1e);       /* light: dark 6%, so the light cards stand off the page */
   --surface:light-dark(#fffefa,#252525);   /* dark: light 3% */
   --side:light-dark(#f8f7f3,#272727);      /* dark 3% / light 4% */
   --ink:light-dark(#1e1e1e,#fffefa);
   --muted:light-dark(#626160,#a5a4a2);     /* dark 70% / light 60% */
   --line:light-dark(#e4e3e0,#3e3d3d);      /* dark 12% / light 14% */
   --signal:#0097b2;                        /* graphics: chart, dots */
-  --accent:light-dark(#067f94,#0097b2);    /* text and fills: accent 80% + dark on light, for 4.5:1 contrast */
+  --accent:light-dark(#08798d,#0097b2);    /* text and fills: accent 75% + dark on light, 4.5:1 on the page and 5:1 on cards */
   --accent-ink:light-dark(#fffefa,#1e1e1e);/* text on accent fills */
   --tint:light-dark(#e0f2f1,#17393f);      /* accent 12% / 22% */
   --r:14px;
