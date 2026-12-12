@@ -20,6 +20,13 @@
     { "group": "Prototyping", "items": ["SDR", "GNU Radio", "USRP B210", "RTL-SDR", "LoRaWAN", "ARM firmware"]},
     { "group": "Languages", "items": ["English (fluent)", "French (intermediate)"]}
   ],
+  "events": [
+    { "title": "Presented paper, EuCNC & 6G Summit 2026", "place": "Málaga, Spain", "period": "Jun 2026" },
+    { "title": "Presented paper, EuCNC & 6G Summit 2025", "place": "Poznań, Poland", "period": "Jun 2025" },
+    { "title": "Talk on goal-oriented semantic communication, Networked Systems group, TU Delft", "place": "Delft, Netherlands", "period": "Apr 2025" },
+    { "title": "BMW Summer School: Intelligent cars on digital roads", "place": "Saint-Raphaël, France", "period": "Jul 2023" },
+    { "title": "Presented paper, IEEE GLOBECOM 2022", "place": "Rio de Janeiro, Brazil", "period": "Dec 2022" }
+  ],
   "service": [
     { "title": "Executive committee member, IEEE Iran Section", "period": "Jan 2015 – Jul 2017" },
     { "title": "Executive member, AIESEC", "period": "Oct 2016 – Sep 2017" }

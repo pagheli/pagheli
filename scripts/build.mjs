@@ -284,6 +284,8 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
 {
   const base = '../';
   const R = D.resume, L = P.links || {};
+  // right-column lists: name on one line, place and date in grey below
+  const dated = (head, items) => items?.length ? `<div><h3>${head}</h3><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></div>` : '';
   const tl = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`;
   add('resume/', {
     title: `Resume | ${P.name}`,
@@ -299,7 +301,9 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   <div class="skills">
     <div class="sec-head"><h2>Skills</h2></div>
     ${R.skills.map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
-    ${R.service?.length ? `<div><h3>Service</h3><ul class="service">${R.service.map(s => typeof s === 'string' ? `<li>${esc(s)}</li>` : `<li>${esc(s.title)}${s.period ? `<span class="when">${esc(s.period)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+    ${dated('Talks and events', R.events)}
+    ${dated('Certificates', R.certificates)}
+    ${dated('Service', R.service)}
     <div><h3>Profiles</h3><div class="cv-links">${socials().map(s => `<a class="btn"${link(s.url, base)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></div>
   </div>
 </div>`
