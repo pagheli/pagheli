@@ -37,9 +37,10 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* shell: sidebar items share one left edge (avatar, nav icons, socials) */
+/* shell: sidebar items share one left edge (avatar, nav icons, socials).
+   The sidebar always uses the dark palette (color-scheme:dark makes every light-dark() token inside it resolve to its dark value) */
 .shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;max-width:1240px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
-.side{position:sticky;top:var(--s5);height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
+.side{color-scheme:dark;color:var(--ink);position:sticky;top:var(--s5);height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
 .me{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);text-decoration:none}
 .avatar{width:128px;height:128px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:var(--fs-head);letter-spacing:.02em;flex:none;overflow:hidden;box-shadow:0 0 0 4px var(--tint)}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -197,7 +198,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 /* narrow: sidebar becomes a top bar */
 @media (max-width:900px){
   .shell{display:block;max-width:none;padding:0}
-  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--side) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:visible}
+  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:visible}
   .me{flex-direction:row;align-items:center;gap:12px}
   .avatar{width:36px;height:36px;font-size:var(--fs-small);box-shadow:none}
   .nav{flex-direction:row;overflow-x:auto;gap:2px;margin:0 -16px;padding:0 16px var(--s2);scrollbar-width:none}
