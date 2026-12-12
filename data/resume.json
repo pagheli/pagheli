@@ -1,22 +1,24 @@
 {
   "experience": [
-    { "title": "Postdoctoral researcher", "org": "Orange Innovation", "place": "Meylan, France", "period": "2025 – now", "text": "Multi-source information fusion for semantic communications (ANR COMSEMA). Coordinator of the ib-ORAN simulator. One filed patent." },
-    { "title": "Visiting researcher", "org": "TU Delft, Networked Systems group", "place": "Delft, Netherlands", "period": "", "text": "One-month visit; started a collaboration on intent-based networking and Open RAN." },
-    { "title": "Research intern", "org": "Nokia Bell Labs", "place": "Cambridge", "period": "2024", "text": "Learning-based multiuser scheduling with hybrid beamforming." },
-    { "title": "Doctoral researcher", "org": "EURECOM", "place": "Sophia Antipolis, France", "period": "2021 – 2025", "text": "Goal-oriented semantic communication, ERC SONATA project." },
-    { "title": "Visiting researcher", "org": "Linköping University", "place": "Linköping, Sweden", "period": "2022", "text": "" },
-    { "title": "Graduate research assistant", "org": "Amirkabir University of Technology", "place": "Tehran, Iran", "period": "2018 – 2021", "text": "Power allocation in C-RAN; led the SDR lab mentorship program." },
-    { "title": "Junior developer", "org": "Saymantech", "place": "Tabriz, Iran", "period": "2018", "text": "IoT PCBs and ARM firmware for LoRaWAN and GSM water metering." }
+    { "title": "Research engineer", "org": "Orange", "place": "Grenoble, France", "period": "Jul 2025 – now", "text": "Designed and lead ib-ORAN, Orange's open-source simulator for intent-based orchestration in Open RAN. Contribute to the O-RAN nGRG Open Lab project. Proposed two extensions to the O-RAN architecture that bring intent-based control to lower-layer RAN functions through xApps and dApps. One filed patent." },
+    { "title": "Doctoral researcher", "org": "EURECOM", "place": "Sophia Antipolis, France", "period": "Oct 2021 – May 2025", "text": "Scheduling, multiple access and semantic source coding for goal-oriented communication, using optimization and deep reinforcement learning. Seven first-author papers in the ERC-funded SONATA project." },
+    { "title": "Visiting researcher", "org": "TU Delft, Networked Systems group", "place": "Delft, Netherlands", "period": "Mar – Apr 2025", "text": "Presented recent work and started a collaboration on online learning for intent-based Open RAN orchestration, leading to a joint MSCA Postdoctoral Fellowship proposal." },
+    { "title": "Research intern", "org": "Nokia Bell Labs", "place": "Cambridge, UK", "period": "Jan – Apr 2024", "text": "Co-developed a MIMO-OFDM simulator with mmWave hybrid beamforming for 5G NR scheduling studies. Built a DNN scheduler about 40% faster than combinatorial schedulers." },
+    { "title": "Visiting researcher", "org": "Linköping University", "place": "Linköping, Sweden", "period": "Aug – Sep 2022", "text": "Worked on-site with the CNIS group on goal-oriented and semantic communication." },
+    { "title": "Graduate research assistant", "org": "Amirkabir University of Technology", "place": "Tehran, Iran", "period": "Sep 2018 – Apr 2021", "text": "Downlink power allocation for C-RAN, published in three journal papers. Led the lab's SDR mentorship program: 43 participants over three semesters." },
+    { "title": "Junior developer", "org": "Saymantech", "place": "Tabriz, Iran", "period": "Jul – Sep 2018", "text": "IoT PCBs and ARM firmware for LoRaWAN and GSM water-metering modules." }
   ],
   "education": [
-    { "title": "PhD", "org": "Sorbonne Université (EURECOM)", "period": "2025", "text": "Thesis: Optimizing Effectiveness-Aware Information Exchange for Goal-Oriented Semantic Communication. Supervisor: Prof. Marios Kountouris." },
-    { "title": "MSc, Electrical Engineering", "org": "Amirkabir University of Technology", "period": "2018 – 2021", "text": "" },
-    { "title": "BSc, Electrical Engineering", "org": "University of Tabriz", "period": "2014 – 2018", "text": "" }
+    { "title": "PhD, Telecommunications Engineering", "org": "Sorbonne Université (EURECOM)", "period": "Oct 2021 – May 2025", "text": "Thesis: Optimizing Effectiveness-Aware Information Exchange for Goal-Oriented Semantic Communication. Supervisor: Prof. Marios Kountouris." },
+    { "title": "MSc, Electrical Engineering", "org": "Amirkabir University of Technology", "period": "Sep 2018 – Apr 2021", "text": "Thesis: Optimizing achievable data rates for massive MIMO wireless networks with optical fronthaul links." },
+    { "title": "BSc, Electrical Engineering", "org": "University of Tabriz", "period": "Sep 2014 – Jul 2018", "text": "Final project: adaptive IoT transceivers supporting LoRaWAN, ZigBee and Wi-Fi." }
   ],
   "skills": [
-    { "group": "Research", "items": ["Semantic communication", "Intent-based networking", "Open RAN", "Scheduling", "Optical wireless"] },
-    { "group": "Software", "items": ["Python", "ns-3", "5G-LENA", "MATLAB", "GNU Radio"] },
-    { "group": "Hardware", "items": ["USRP", "RTL-SDR", "LoRaWAN", "ZigBee", "ARM firmware", "PCB design"] }
+    { "group": "Domains", "items": ["Open RAN", "RIC xApps and dApps", "O-RAN interfaces (A1, E2, E3)", "5G NR", "MAC scheduling", "Radio resource management", "Semantic communication"]},
+    { "group": "Methods", "items": ["Modeling and optimization", "Deep reinforcement learning", "Deep neural networks"]},
+    { "group": "Programming and simulation", "items": ["Python (PyTorch, TensorFlow)", "C++", "MATLAB", "ns-3 (LTE, 5G-LENA NR)", "OMNeT++"]},
+    { "group": "Prototyping", "items": ["SDR", "GNU Radio", "USRP B210", "RTL-SDR", "LoRaWAN", "ARM firmware"]},
+    { "group": "Languages", "items": ["English (fluent)", "French (intermediate)"]}
   ],
   "service": [
     "Executive committee member, IEEE Iran Section",

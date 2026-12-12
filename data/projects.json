@@ -2,24 +2,24 @@
   {
     "title": "ib-ORAN",
     "subtitle": "Intent-based Open RAN simulator on ns-3",
-    "org": "Orange Innovation",
+    "org": "Orange",
     "role": "Coordinator",
-    "period": "2025 – now",
+    "period": "Jul 2025 – now",
     "status": "active",
     "featured": true,
-    "text": "An open-source ns-3 framework where operator intents reach the RAN control loops through rApps, xApps and dApps. It supports LTE and 5G NR through 5G-LENA, ships learning-based xApp and dApp algorithms, and version 4.0.0 aligns its interfaces and service models with the O-RAN specifications. A USRP testbed is in hardware testing.",
-    "tags": ["ns-3", "5G-LENA", "O-RAN", "Python"],
+    "text": "An ns-3 simulator built from scratch that carries intents down to lower-layer RAN functions, with xApps and dApps coordinating near-real-time and real-time control over the E2 and not-yet-standardized E3 interfaces. It supports 4G LTE and 5G NR with text, image, video and semantic-embedding traffic, includes learning-based MAC scheduling xApps and dApps, and scores coordination patterns with a new Intent Satisfaction Score. A USRP-based SDR testbed is in hardware testing.",
+    "tags": ["ns-3", "5G-LENA", "C++", "Python", "O-RAN"],
     "links": [
-      { "label": "Repository", "url": "https://github.com/Orange-OpenSource/ns3-iboran" },
-      { "label": "Paper", "url": "https://doi.org/10.1109/EuCNC/6GSummit68295.2026.11577276" }
+      {"label": "Repository", "url": "https://github.com/Orange-OpenSource/ns3-iboran"},
+      {"label": "Paper", "url": "https://doi.org/10.1109/EuCNC/6GSummit68295.2026.11577276"}
     ]
   },
   {
     "title": "Multi-source fusion for semantic communication",
     "subtitle": "ANR COMSEMA project",
-    "org": "Orange Innovation",
-    "role": "Postdoctoral researcher",
-    "period": "2025 – now",
+    "org": "Orange",
+    "role": "Research engineer",
+    "period": "Jul 2025 – now",
     "status": "active",
     "featured": true,
     "text": "How several sensing agents can combine what they observe into compact, task-relevant representations, and how the network can stop transmissions once the receiver already has what its goal needs.",
@@ -31,13 +31,13 @@
     "subtitle": "PhD research, ERC SONATA project",
     "org": "EURECOM / Sorbonne Université",
     "role": "Doctoral researcher",
-    "period": "2021 – 2025",
+    "period": "Oct 2021 – May 2025",
     "status": "done",
     "featured": false,
-    "text": "Semantic filtering, source coding, push and pull update models, query scheduling and goal-oriented multiple access for networks of sensing and monitoring agents. The results appear in IEEE TCOM, IEEE Communications Letters, ICC and GLOBECOM.",
-    "tags": ["Information theory", "Age of information", "Optimization"],
+    "text": "Scheduling policies from optimization and deep reinforcement learning (DQN, PPO) that need up to 20% fewer transmissions than benchmark schedulers at comparable performance; a decentralized multiple access scheme that reaches at least 92% of optimal centralized performance; and goal-oriented filtering and source coding that send only the data relevant to the receiver's purpose. Seven first-author papers in IEEE TCOM, IEEE Communications Letters, ICC and GLOBECOM.",
+    "tags": ["Optimization", "Deep reinforcement learning", "Age of information"],
     "links": [
-      { "label": "Publications", "url": "#publications" }
+      {"label": "Publications", "url": "#publications"}
     ]
   },
   {
@@ -45,37 +45,61 @@
     "subtitle": "MIMO-OFDM with hybrid beamforming",
     "org": "Nokia Bell Labs",
     "role": "Research intern",
-    "period": "2024",
+    "period": "Jan – Apr 2024",
     "status": "done",
     "featured": false,
-    "text": "Learning-based user scheduling for MIMO-OFDM systems with hybrid beamforming, presented at EuCNC/6G Summit 2025.",
-    "tags": ["MIMO", "Scheduling", "Machine learning"],
+    "text": "Co-developed the Modeling and Optimization group's MIMO-OFDM simulator with mmWave hybrid beamforming for 5G NR. Built a deep neural network scheduler that runs about 40% faster than combinatorial schedulers while keeping about 60% of the optimal long-term proportional fairness. Presented at EuCNC/6G Summit 2025.",
+    "tags": ["MIMO", "5G NR", "Deep learning"],
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1109/EuCNC/6GSummit63408.2025.11037174" }
+      {"label": "Paper", "url": "https://doi.org/10.1109/EuCNC/6GSummit63408.2025.11037174"}
     ]
   },
   {
-    "title": "Software-defined radio transceivers",
-    "subtitle": "Communication Systems Lab, Amirkabir University of Technology",
+    "title": "SDR transceiver testbed",
+    "subtitle": "Digital Communications Lab, Amirkabir University of Technology",
     "org": "Amirkabir University of Technology",
     "role": "Lab mentor",
-    "period": "2018 – 2021",
+    "period": "May 2019 – Feb 2021",
     "status": "done",
     "featured": false,
-    "text": "SDR transceivers built with GNU Radio and MATLAB on USRP B210 and RTL-SDR, including TT&C transceivers for CubeSats. I coordinated the lab's SDR mentorship program.",
+    "text": "Led the design of SDR transceivers in GNU Radio and MATLAB supporting PSK, QAM and FSK modulation, prototyped on USRP B210 and RTL-SDR. Turned them into over-the-air experiments for the lab's digital communications course, replacing simulation-only exercises with tests on real hardware.",
     "tags": ["GNU Radio", "USRP", "MATLAB"],
     "links": []
   },
   {
-    "title": "IoT bicycle rental node",
-    "subtitle": "LoRaWAN smart-bicycle fleet",
+    "title": "IoT bike-sharing platform",
+    "subtitle": "LoRaWAN fleet tracking for city operators",
     "org": "Early-stage startup, Tabriz",
     "role": "Hardware and firmware lead",
-    "period": "",
+    "period": "Feb – Oct 2018",
     "status": "done",
     "featured": false,
-    "text": "Co-designed a LoRaWAN-connected bicycle rental system and led the bicycle node hardware and firmware. The design was sold to Tabriz municipality. A related line of work built adaptive multi-protocol IoT transceivers for LoRaWAN, ZigBee and Wi-Fi.",
-    "tags": ["LoRaWAN", "Embedded", "PCB design"],
+    "text": "Co-designed the startup's core product: a bike-sharing platform with real-time location tracking and remote fleet management, built on LoRaWAN links and the Thinger.io cloud. Led the hardware and firmware of the bicycle-mounted nodes and set up the LoRaWAN gateways. The startup sold the design to Tabriz Municipality.",
+    "tags": ["LoRaWAN", "Thinger.io", "Embedded"],
+    "links": []
+  },
+  {
+    "title": "Adaptive multi-protocol IoT transceivers",
+    "subtitle": "BSc final project",
+    "org": "University of Tabriz",
+    "role": "Designer",
+    "period": "Jan – Aug 2018",
+    "status": "done",
+    "featured": false,
+    "text": "Designed and assembled a pair of wireless IoT transceivers with onboard microcontrollers that make link decisions locally. An adaptive algorithm switches between LoRaWAN, ZigBee and Wi-Fi in real time from received signal strength (RSSI) measurements.",
+    "tags": ["LoRaWAN", "ZigBee", "Wi-Fi"],
+    "links": []
+  },
+  {
+    "title": "SDR-based CubeSat communication subsystem",
+    "subtitle": "University of Tabriz entry, national CubeSat contest",
+    "org": "University of Tabriz",
+    "role": "Co-developer",
+    "period": "Jan 2016 – Feb 2018",
+    "status": "done",
+    "featured": false,
+    "text": "Co-developed the SDR subsystem for telemetry, tracking and command (TT&C) of a low Earth orbit CubeSat, covering UHF, VHF and S-band links. Verified the transceivers' end-to-end RF performance on SDR development boards in lab tests, passing the contest's final-stage evaluation.",
+    "tags": ["SDR", "UHF/VHF", "S-band"],
     "links": []
   }
 ]
