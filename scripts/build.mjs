@@ -221,8 +221,9 @@ const add = (path, opts) => pages.push({ path, ...opts });
   </div>
 </header>
 <figure class="signal">
-  <div class="fig" id="sig" role="img" aria-label="A source signal over time. Only the samples that change what the receiver needs to know are sent; the receiver holds the last update between them."></div>
-  <figcaption class="legend"><span><i class="k-src"></i>Source signal</span><span><i class="k-dot"></i>Update sent</span><span><i class="k-hold"></i>Receiver's view</span><span class="sum" id="sig-sum"></span></figcaption>
+  <p class="net-intent"><span>Intent</span> Keep video latency under 20 ms</p>
+  <div class="fig" id="net" role="img" aria-label="An operator's intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards only the reports that matter to that intent and drops the rest."></div>
+  <figcaption class="legend"><span><i class="k-intent"></i>Intent going down</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report dropped</span><span class="sum" id="net-sum"></span></figcaption>
 </figure>
 <section class="sec"><div class="sec-head"><h2>About</h2></div>
   ${P.about.map(t => `<p class="text">${esc(t)}</p>`).join('\n  ')}
