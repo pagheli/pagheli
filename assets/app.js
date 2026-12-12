@@ -36,7 +36,7 @@ if (net) {
         const to = f ? xric : xsmo, dur = f ? 1 : 1.6;
         if (a <= dur) dots += `<circle class="${f ? 'rep' : 'raw'}" cx="${at(xr, to, a / dur).toFixed(1)}" cy="${up}" r="4"/>`;
       } else if (a < .8) {   // dropped at the source: slides out of the RAN, then falls away
-        dots += `<circle class="drop" cx="${(xr - 8 * Math.min(1, a / .2)).toFixed(1)}" cy="${(up + 26 * Math.max(0, a - .2) / .6).toFixed(1)}" r="3.5" style="opacity:${(1 - Math.max(0, a - .2) / .6).toFixed(2)}"/>`;
+        dots += `<circle class="drop" cx="${(xr - 8 * Math.min(1, a / .2)).toFixed(1)}" cy="${(up + 18 * Math.max(0, a - .2) / .6).toFixed(1)}" r="3.5" style="opacity:${(1 - Math.max(0, a - .2) / .6).toFixed(2)}"/>`;
       }
     }
     // tally for this cycle
