@@ -3,7 +3,7 @@
    PICTURE the semantic-filtering signal: a source waveform, the few updates actually sent, and the receiver's held view
    COLOUR three base colours: dark #1E1E1E, light #FFFEFA, teal #0097B2; all other shades are mixes of these
    TYPE Poppins throughout, contrast through weight (300 to 600)
-   SPACING one scale (4/8/16/24/48) and one 64ch measure for text
+   SPACING one scale (4/8/16/24/48); text runs the full content width like the blocks below it
    LAYOUT fixed 288px sidebar + feed column up to 860px; under 900px the sidebar becomes a sticky top bar with a scrolling tab row */
 
 :root{
@@ -24,7 +24,7 @@
   /* type scale: 14 meta and secondary, 16 body and card titles, 20 lede and section heads, 34-48 page titles */
   /* spacing scale: 4 tight lines, 8 inside groups, 16 between paragraphs and items, 24 between blocks, 48 between sections */
   --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:48px;
-  --measure:64ch;               /* one line length for all running text */
+  --measure:100%;               /* running text spans the full content width, same as cards and toolbars */
   --fs-small:14px;--fs-body:16px;--fs-head:20px;--fs-title:clamp(34px,5vw,48px);
 }
 :root[data-theme=light]{color-scheme:light}
@@ -113,7 +113,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 
 /* news feed */
 .news{list-style:none;margin:0;padding:0;border-left:2px solid var(--tint)}
-.news li{position:relative;padding:0 0 var(--s3) var(--s4);max-width:calc(var(--measure) + var(--s4))}
+.news li{position:relative;padding:0 0 var(--s3) var(--s4)}
 .news li:last-child{padding-bottom:0}
 .news li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
 .news time{display:block;font-size:var(--fs-small);font-weight:500;color:var(--accent)}
