@@ -292,7 +292,7 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
     title: `Resume | ${P.name}`,
     description: `Short resume of ${P.name}: ${R.experience.slice(0, 3).map(e => `${e.title} at ${e.org}`).join('; ')}.`,
     active: 'resume',
-    body: `<header class="page-head"><h1>Resume</h1><p>A short version.</p>
+    body: `<header class="page-head"><h1>Resume</h1><p>Experience, education, skills, talks and service, newest first.</p>
   ${P.cv ? `<div class="btns"><a class="btn primary"${link(P.cv, base)}>${icon('file')}Download CV (PDF)</a></div>` : ''}</header>
 <div class="cv-grid">
   <div>
