@@ -149,7 +149,7 @@ function projCard(p) {
     <h3>${esc(p.title)}</h3>
     <p class="sub">${esc(p.subtitle)}${p.role ? `. ${esc(p.role)}` : ''}</p>
     <p class="txt">${esc(p.text)}</p>
-    ${p.links?.length ? `<div class="acts" style="margin:0 0 14px">${p.links.map(l => `<a class="act"${linkAttrs(l.url)}>${icon(isExt(l.url) ? 'out' : 'pub')}${esc(l.label)}</a>`).join('')}</div>` : ''}
+    ${p.links?.length ? `<div class="acts">${p.links.map(l => `<a class="act"${linkAttrs(l.url)}>${icon(isExt(l.url) ? 'out' : 'pub')}${esc(l.label)}</a>`).join('')}</div>` : ''}
     <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
   </article>`;
 }
@@ -159,7 +159,7 @@ function viewProjects() {
 }
 
 /* resume */
-const tlItem = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span style="color:var(--muted);font-weight:400">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`;
+const tlItem = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`;
 function viewResume() {
   const R = D.resume, L = D.profile.links;
   view.innerHTML = `<header class="page-head"><h1>Resume</h1><p>A short version. The full history is on <a${linkAttrs(L.linkedin)}>LinkedIn</a> and the complete publication record on <a${linkAttrs(L.scholar)}>Google Scholar</a>.</p>
@@ -170,7 +170,7 @@ function viewResume() {
         <section class="sec"><div class="sec-head"><h2>Education</h2></div><ul class="tl">${R.education.map(tlItem).join('')}</ul></section>
       </div>
       <div class="skills">
-        <div class="sec-head" style="margin:0"><h2>Skills</h2></div>
+        <div class="sec-head"><h2>Skills</h2></div>
         ${R.skills.map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
         ${R.service?.length ? `<div><h3>Service</h3><ul class="plain">${R.service.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
         <div><h3>Profiles</h3><div class="cv-links">${socialList().map(s => `<a class="btn"${linkAttrs(s.url)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></div>
@@ -215,7 +215,7 @@ async function viewPost(slug) {
 
 /* home */
 function signalFigure() {
-  return `<figure class="signal" style="margin-inline:0">
+  return `<figure class="signal">
     <div class="fig" id="sig" role="img" aria-label="A source signal over time. Only the samples that change what the receiver needs to know are sent; the receiver holds the last update between them."></div>
     <figcaption class="legend"><span><i class="k-src"></i>Source signal</span><span><i class="k-dot"></i>Update sent</span><span><i class="k-hold"></i>Receiver's view</span><span class="sum" id="sig-sum"></span></figcaption>
   </figure>`;
@@ -262,8 +262,8 @@ function viewHome() {
     </header>
     ${signalFigure()}
     <section class="sec"><div class="sec-head"><h2>About</h2></div>
-      ${p.about.map(t => `<p style="margin:0 0 14px;max-width:68ch">${esc(t)}</p>`).join('')}
-      <div class="chips" style="margin-top:18px">${p.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+      ${p.about.map(t => `<p class="text">${esc(t)}</p>`).join('')}
+      <div class="chips spaced">${p.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
     </section>
     <section class="sec"><div class="sec-head"><h2>Latest</h2></div>
       <ul class="news">${D.news.map(n => `<li><time>${esc(n.date)}</time>${n.url ? `<a${linkAttrs(n.url)}>${esc(n.text)}</a>` : esc(n.text)}</li>`).join('')}</ul>
