@@ -21,7 +21,7 @@
     { "group": "Languages", "items": ["English (fluent)", "French (intermediate)"]}
   ],
   "service": [
-    "Executive committee member, IEEE Iran Section",
-    "Executive member, AIESEC"
+    { "title": "Executive committee member, IEEE Iran Section", "period": "Jan 2015 – Jul 2017" },
+    { "title": "Executive member, AIESEC", "period": "Oct 2016 – Sep 2017" }
   ]
 }

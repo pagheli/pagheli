@@ -155,11 +155,12 @@ function pubCard(p, id, base) {
 
 /* projects */
 function projCard(p, base) {
-  const meta = [p.org, p.period].filter(Boolean).map(esc).join(', ');
+  // same four lines on every card: status and period, title, organisation and role, subtitle
   return `<article class="card proj">
-  <div class="card-top"><span class="status${p.status === 'active' ? ' active' : ''}">${p.status === 'active' ? 'Active' : 'Completed'}</span><span>${meta}</span></div>
+  <div class="card-top"><span class="status${p.status === 'active' ? ' active' : ''}">${p.status === 'active' ? 'Active' : 'Completed'}</span>${p.period ? `<span class="period">${esc(p.period)}</span>` : ''}</div>
   <h3>${esc(p.title)}</h3>
-  <p class="sub">${esc(p.subtitle)}${p.role ? `. ${esc(p.role)}` : ''}</p>
+  <p class="org">${esc(p.org)}${p.role ? `<span class="role">, ${esc(p.role)}</span>` : ''}</p>
+  <p class="sub">${esc(p.subtitle)}</p>
   <p class="txt">${esc(p.text)}</p>
   ${p.links?.length ? `<div class="acts">${p.links.map(l => `<a class="act"${link(l.url, base)}>${icon(isExt(l.url) ? 'out' : 'pub')}${esc(l.label)}</a>`).join('')}</div>` : ''}
   <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -298,7 +299,7 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   <div class="skills">
     <div class="sec-head"><h2>Skills</h2></div>
     ${R.skills.map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
-    ${R.service?.length ? `<div><h3>Service</h3><ul class="plain">${R.service.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
+    ${R.service?.length ? `<div><h3>Service</h3><ul class="service">${R.service.map(s => typeof s === 'string' ? `<li>${esc(s)}</li>` : `<li>${esc(s.title)}${s.period ? `<span class="when">${esc(s.period)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
     <div><h3>Profiles</h3><div class="cv-links">${socials().map(s => `<a class="btn"${link(s.url, base)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></div>
   </div>
 </div>`
