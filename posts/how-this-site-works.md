@@ -5,7 +5,7 @@ Each post is one Markdown file in the `posts/` folder plus one entry in `data/po
 Headings, **bold**, *italic*, [links](https://github.com/Orange-OpenSource/ns3-iboran), lists and code all work.
 
 - Short lists render with the site's spacing.
-- Images go in `assets/` and are referenced as `![alt text](assets/figure.png)`.
+- Images go in `assets/` and are referenced as `![alt text](/assets/figure.png)`, with the leading slash.
 
 ```python
 import numpy as np
