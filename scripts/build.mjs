@@ -30,6 +30,11 @@ const V = { css: hash('assets/style.css'), js: hash('assets/app.js') };
 
 /* helpers */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// names that must not break across lines in running text; longest first so "Nokia Bell Labs" wins over "Bell Labs"
+const NOWRAP = ['Prof. Marios Kountouris', 'Linköping University', 'Sorbonne Université', 'Nokia Bell Labs', 'O-RAN Alliance', 'Near-RT RIC', 'Non-RT RIC', 'Bell Labs', 'TU Delft', 'Open RAN', 'ib-ORAN', 'O-RAN', '5G NR', 'ns-3']
+  .sort((a, b) => b.length - a.length);
+const NOWRAP_RE = new RegExp(NOWRAP.map(n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+const prose = s => esc(s).replace(NOWRAP_RE, m => `<span class="nw">${m}</span>`);
 const icon = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const isExt = u => /^(https?:|mailto:)/i.test(u || '');
 // '#publications' in the data files means the Publications page
@@ -146,7 +151,7 @@ function pubCard(p, id, base) {
   return `<article class="card" data-type="${esc(p.type)}" data-q="${esc(q)}">
   <div class="card-top"><span class="badge b-${esc(p.type)}">${TYPES[p.type] || esc(p.type)}</span><span>${esc(p.short)}</span></div>
   <h3>${main ? `<a${link(main)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
-  ${p.summary ? `<p class="summary">${esc(p.summary)}</p>` : ''}
+  ${p.summary ? `<p class="summary">${prose(p.summary)}</p>` : ''}
   <p class="authors">${authorsHtml(p.authors)}</p>
   <p class="venue">${esc(venueLine(p))}</p>
   <div class="acts">${acts}</div>
@@ -162,7 +167,7 @@ function projCard(p, base) {
   <h3>${esc(p.title)}</h3>
   <p class="org">${esc(p.org)}${p.role ? `<span class="role">, ${esc(p.role)}</span>` : ''}</p>
   <p class="sub">${esc(p.subtitle)}</p>
-  <p class="txt">${esc(p.text)}</p>
+  <p class="txt">${prose(p.text)}</p>
   ${p.links?.length ? `<div class="acts">${p.links.map(l => `<a class="act"${link(l.url, base)}>${icon(isExt(l.url) ? 'out' : 'pub')}${esc(l.label)}</a>`).join('')}</div>` : ''}
   <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
 </article>`;
@@ -173,7 +178,7 @@ const postHref = (p, base) => p.url || `${base}blog/${p.slug}/`;
 const postCard = (p, base) => `<article class="card post-card">
   <div class="card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.url ? '<span>External</span>' : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
   <h3><a${link(postHref(p, base), base)}>${esc(p.title)}</a></h3>
-  <p>${esc(p.summary)}</p>
+  <p>${prose(p.summary)}</p>
 </article>`;
 
 /* structured data */
@@ -212,7 +217,7 @@ const add = (path, opts) => pages.push({ path, ...opts });
     head: redirect,
     body: `<header>
   <h1>${esc(P.name)}</h1>
-  <p class="lede">${esc(P.tagline)}</p>
+  <p class="lede">${prose(P.tagline)}</p>
   <div class="btns">
     ${L.scholar ? `<a class="btn primary"${link(L.scholar)}>${icon('scholar')}Google Scholar</a>` : ''}
     ${L.linkedin ? `<a class="btn"${link(L.linkedin)}>${icon('linkedin')}LinkedIn</a>` : ''}
@@ -226,11 +231,11 @@ const add = (path, opts) => pages.push({ path, ...opts });
   <figcaption class="legend"><span><i class="k-intent"></i>Intent</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report filtered</span><span><i class="k-kpi"></i>KPI summary</span><span class="sum" id="net-sum"></span></figcaption>
 </figure>
 <section class="sec"><div class="sec-head"><h2>About</h2></div>
-  ${P.about.map(t => `<p class="text">${esc(t)}</p>`).join('\n  ')}
+  ${P.about.map(t => `<p class="text">${prose(t)}</p>`).join('\n  ')}
   <div class="chips spaced">${P.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
 </section>
 <section class="sec"><div class="sec-head"><h2>Latest</h2></div>
-  <ul class="news">${D.news.map(n => `<li><time>${esc(n.date)}</time>${n.url ? `<a${link(n.url, base)}>${esc(n.text)}</a>` : esc(n.text)}</li>`).join('')}</ul>
+  <ul class="news">${D.news.map(n => `<li><time>${esc(n.date)}</time>${n.url ? `<a${link(n.url, base)}>${prose(n.text)}</a>` : prose(n.text)}</li>`).join('')}</ul>
 </section>
 <section class="sec"><div class="sec-head"><h2>Recent publications</h2><a class="more" href="publications/">All ${D.publications.length} publications</a></div>
   <div class="feed">${recent.map((p, i) => pubCard(p, `h${i}`, base)).join('\n')}</div>
@@ -288,7 +293,7 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   const R = D.resume, L = P.links || {};
   // right-column lists: name on one line, place and date in grey below
   const dated = (head, items) => items?.length ? `<section class="sec"><div class="sec-head"><h2>${head}</h2></div><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></section>` : '';
-  const tl = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`;
+  const tl = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${prose(e.text)}</p>` : ''}</div></li>`;
   add('resume/', {
     title: `Resume | ${P.name}`,
     description: `Short resume of ${P.name}: ${R.experience.slice(0, 3).map(e => `${e.title} at ${e.org}`).join('; ')}.`,
