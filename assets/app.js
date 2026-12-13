@@ -47,7 +47,7 @@ if (net) {
       const a = t - k * GAP;
       if (fwd(k)) {
         dots += `<circle class="rep" cx="${at(xr, xric, a / HOP).toFixed(1)}" cy="${up}" r="4"/>`;
-      } else if (a < .8) {   // dropped at the source: slides out of the RAN, then falls away
+      } else if (a < .8) {   // filtered at the source: slides out of the RAN, then fades, never sent over E2
         dots += `<circle class="drop" cx="${(xr - 8 * Math.min(1, a / .2)).toFixed(1)}" cy="${(up + 18 * Math.max(0, a - .2) / .6).toFixed(1)}" r="3.5" style="opacity:${(1 - Math.max(0, a - .2) / .6).toFixed(2)}"/>`;
       }
     }
