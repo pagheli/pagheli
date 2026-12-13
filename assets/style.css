@@ -92,6 +92,8 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig .lane{stroke:var(--line);stroke-width:1.5}
 .fig .arrow{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}
+.fig .lane.o1{stroke-dasharray:4 5}
+.fig .arrow.o1{opacity:.35}
 .fig .box rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5;transition:stroke .2s,fill .2s}
 .fig .box.hit rect{stroke:var(--signal);fill:var(--tint)}
 .fig .bn{text-anchor:middle;font-size:14px;font-weight:500;fill:var(--ink)}
@@ -103,6 +105,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .legend i{display:inline-block;vertical-align:middle;margin-right:var(--s2)}
 .legend .k-intent{width:9px;height:9px;background:var(--signal);transform:rotate(45deg)}
 .legend .k-dot{width:9px;height:9px;border-radius:50%;background:var(--signal)}
+.legend .k-o1{width:18px;height:0;border-top:1.5px dashed var(--muted)}
 .legend .k-drop{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .legend .sum{margin-left:auto;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 

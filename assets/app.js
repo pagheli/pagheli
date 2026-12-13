@@ -52,12 +52,13 @@ if (net) {
     // tally for this cycle
     for (let k = Math.ceil(c * C / GAP); k * GAP <= t; k++) { all++; if (fwd(k)) sent++; }
     sum.textContent = `${sent} of ${all} reports forwarded`;
-    const lane = (y, dir, from) => `<line class="lane" x1="${box[from].x + bw}" x2="${box[3].x}" y1="${y}" y2="${y}"/>` +
-      box.slice(from, 3).map((b, i) => { const mx = (b.x + bw + box[from + i + 1].x) / 2; return `<path class="arrow" d="M${mx - 4 * dir},${y - 4}L${mx + 4 * dir},${y}L${mx - 4 * dir},${y + 4}"/>`; }).join('');
+    // lane from box `from` to box `to`; cls ' o1' draws the slow O1 path (aggregated KPIs only) dashed and lighter
+    const lane = (y, dir, from, to = 3, cls = '') => `<line class="lane${cls}" x1="${box[from].x + bw}" x2="${box[to].x}" y1="${y}" y2="${y}"/>` +
+      box.slice(from, to).map((b, i) => { const mx = (b.x + bw + box[from + i + 1].x) / 2; return `<path class="arrow${cls}" d="M${mx - 4 * dir},${y - 4}L${mx + 4 * dir},${y}L${mx - 4 * dir},${y + 4}"/>`; }).join('');
     const boxes = box.map((b, i) => `<g class="box${hit(i) ? ' hit' : ''}"><rect x="${b.x + .5}" y="${cy - bh / 2}" width="${bw - 1}" height="${bh}" rx="10"/>` +
       `<text x="${b.x + bw / 2}" y="${b.sub ? cy - 3 : cy + 5}" class="bn"${narrow ? ' style="font-size:13px"' : ''}>${b.name}</text>${b.sub ? `<text x="${b.x + bw / 2}" y="${cy + 15}" class="bs">${b.sub}</text>` : ''}</g>`).join('');
     const tok = showI ? `<rect class="tok" x="${(ix - 5).toFixed(1)}" y="${dn - 5}" width="10" height="10" transform="rotate(45 ${ix.toFixed(1)} ${dn})"/>` : '';
-    net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1, 0)}${lane(up, -1, 2)}${dots}${tok}${boxes}</svg>`;
+    net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1, 0)}${lane(up, -1, 0, 2, ' o1')}${lane(up, -1, 2)}${dots}${tok}${boxes}</svg>`;
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t0 = null, raf = 0, seen = false;
