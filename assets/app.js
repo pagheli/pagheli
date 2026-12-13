@@ -5,49 +5,59 @@ const $ = (s, r = document) => r.querySelector(s);
 /* intent animation on the home page: the intent goes down, only relevant reports come back up */
 const net = $('#net');
 if (net) {
-  const C = 8, GO = 2.4, GAP = .15, LIFE = 2, P = .25;   // cycle, intent travel time, report spacing, report life, share relevant
-  const rel = k => { let s = (k * 7919 + 13) % 2147483647; for (let n = 0; n < 3; n++) s = s * 16807 % 2147483647; return s / 2147483647 < P; };
-  const sum = $('#net-sum');
-  let geo;
+  // each cycle the operator sets a new intent; it travels down, then the RAN keeps only the reports that matter to it
+  const INTENTS = [
+    ['Keep video latency under 20 ms', .25],
+    ['Cut night-time energy use by 15%', .12],
+    ['Guarantee 50 Mbps in the stadium cell', .35],
+    ['Keep the call drop rate below 1%', .18]];
+  const C = 8, GO = 2.4, GAP = .15, HOP = 1.4;   // cycle, intent travel time, report spacing, RAN-to-RIC travel time
+  const goal = $('#net-goal'), sum = $('#net-sum');
+  const noise = k => { let s = (k * 7919 + 13) % 2147483647; for (let n = 0; n < 3; n++) s = s * 16807 % 2147483647; return s / 2147483647; };
+  // share of reports that matter at time s: none filtered before the first intent lands, then the latest intent's share
+  const share = s => { const c = Math.floor(s / C), tc = s - c * C; return tc >= GO ? INTENTS[c % INTENTS.length][1] : c ? INTENTS[(c - 1) % INTENTS.length][1] : 1; };
+  const fwd = k => noise(k) < share(k * GAP);
+  let geo, shown = -1;
   const layout = () => {
     const W = net.clientWidth, H = net.clientHeight, narrow = W < 560;
     const st = [['Operator', narrow ? '' : 'business goal'], ['SMO', narrow ? 'rApps' : 'Non-RT RIC, rApps'], [narrow ? 'RIC' : 'Near-RT RIC', 'xApps'], ['RAN', 'dApps']];
-    const n = st.length, bw = Math.min(150, (W - (n - 1) * (narrow ? 14 : 28)) / n), bh = Math.min(56, H - 24);
-    const g = (W - n * bw) / (n - 1), cy = H / 2;
-    const box = st.map((t, i) => ({ x: i * (bw + g), name: t[0], sub: t[1] }));
+    // the RIC-to-RAN gap is wider than the others, so reports have room to travel
+    const n = st.length, g0 = narrow ? 10 : 28, bw = Math.min(140, (W - 2 * g0 - Math.max(48, 3 * g0)) / n), bh = Math.min(56, H - 24);
+    const g = narrow ? g0 : Math.max(g0, (W - n * bw) / 5), G = W - n * bw - 2 * g, cy = H / 2;
+    const gaps = [0, g, g, G];
+    let x = 0; const box = st.map((t, i) => ({ x: (x += gaps[i] + (i ? bw : 0)), name: t[0], sub: t[1] }));
     geo = { W, H, bw, bh, cy, box, narrow, up: cy + bh / 2 + 10, dn: cy - bh / 2 - 10 };
   };
   const at = (a, b, f) => a + (b - a) * Math.min(1, Math.max(0, f));
   const draw = t => {
     const { W, H, bw, bh, cy, box, narrow, up, dn } = geo;
     const c = Math.floor(t / C), tc = t - c * C;
-    const filtered = s => s >= GO;
+    if (c !== shown) { shown = c; goal.textContent = INTENTS[c % INTENTS.length][0]; }
     // intent token: left edge of the operator box to the RAN box, along the top lane
     const x0 = box[0].x + bw / 2, x1 = box[3].x + bw / 2;
     const ix = at(x0, x1, tc / GO), showI = tc <= GO;
     const hit = i => { const xi = box[i].x + bw / 2; const d = tc - GO * (xi - x0) / (x1 - x0); return d >= 0 && d < .5; };
-    // reports: born at the RAN, travel left along the bottom lane
-    const xr = box[3].x, xric = box[2].x + bw, xsmo = box[1].x + bw;
+    // reports: born at the RAN, sent over E2 to the near-real-time RIC, where xApps act on them
+    const xr = box[3].x, xric = box[2].x + bw;
     let dots = '', sent = 0, all = 0;
-    const k1 = Math.floor(t / GAP), k0 = Math.max(0, Math.ceil((t - LIFE) / GAP));
+    const k1 = Math.floor(t / GAP), k0 = Math.max(0, Math.ceil((t - HOP) / GAP));
     for (let k = k0; k <= k1; k++) {
-      const s = k * GAP, a = t - s, r = rel(k), f = filtered(s);
-      if (!f || r) {   // forwarded: before the intent everything goes to the SMO, after it only relevant reports, to the RIC
-        const to = f ? xric : xsmo, dur = f ? 1 : 1.6;
-        if (a <= dur) dots += `<circle class="${f ? 'rep' : 'raw'}" cx="${at(xr, to, a / dur).toFixed(1)}" cy="${up}" r="4"/>`;
+      const a = t - k * GAP;
+      if (fwd(k)) {
+        dots += `<circle class="rep" cx="${at(xr, xric, a / HOP).toFixed(1)}" cy="${up}" r="4"/>`;
       } else if (a < .8) {   // dropped at the source: slides out of the RAN, then falls away
         dots += `<circle class="drop" cx="${(xr - 8 * Math.min(1, a / .2)).toFixed(1)}" cy="${(up + 18 * Math.max(0, a - .2) / .6).toFixed(1)}" r="3.5" style="opacity:${(1 - Math.max(0, a - .2) / .6).toFixed(2)}"/>`;
       }
     }
     // tally for this cycle
-    for (let k = Math.ceil(c * C / GAP); k * GAP <= t; k++) { all++; if (!filtered(k * GAP) || rel(k)) sent++; }
+    for (let k = Math.ceil(c * C / GAP); k * GAP <= t; k++) { all++; if (fwd(k)) sent++; }
     sum.textContent = `${sent} of ${all} reports forwarded`;
-    const lane = (y, dir) => `<line class="lane" x1="${box[0].x + bw}" x2="${box[3].x}" y1="${y}" y2="${y}"/>` +
-      box.slice(0, 3).map(b => { const mx = b.x + bw + (box[1].x - box[0].x - bw) / 2; return `<path class="arrow" d="M${mx - 4 * dir},${y - 4}L${mx + 4 * dir},${y}L${mx - 4 * dir},${y + 4}"/>`; }).join('');
+    const lane = (y, dir, from) => `<line class="lane" x1="${box[from].x + bw}" x2="${box[3].x}" y1="${y}" y2="${y}"/>` +
+      box.slice(from, 3).map((b, i) => { const mx = (b.x + bw + box[from + i + 1].x) / 2; return `<path class="arrow" d="M${mx - 4 * dir},${y - 4}L${mx + 4 * dir},${y}L${mx - 4 * dir},${y + 4}"/>`; }).join('');
     const boxes = box.map((b, i) => `<g class="box${hit(i) ? ' hit' : ''}"><rect x="${b.x + .5}" y="${cy - bh / 2}" width="${bw - 1}" height="${bh}" rx="10"/>` +
       `<text x="${b.x + bw / 2}" y="${b.sub ? cy - 3 : cy + 5}" class="bn"${narrow ? ' style="font-size:13px"' : ''}>${b.name}</text>${b.sub ? `<text x="${b.x + bw / 2}" y="${cy + 15}" class="bs">${b.sub}</text>` : ''}</g>`).join('');
     const tok = showI ? `<rect class="tok" x="${(ix - 5).toFixed(1)}" y="${dn - 5}" width="10" height="10" transform="rotate(45 ${ix.toFixed(1)} ${dn})"/>` : '';
-    net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1)}${lane(up, -1)}${dots}${tok}${boxes}</svg>`;
+    net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1, 0)}${lane(up, -1, 2)}${dots}${tok}${boxes}</svg>`;
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t0 = null, raf = 0, seen = false;
