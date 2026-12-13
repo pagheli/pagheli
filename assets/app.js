@@ -36,7 +36,9 @@ if (net) {
     // intent token: left edge of the operator box to the RAN box, along the top lane
     const x0 = box[0].x + bw / 2, x1 = box[3].x + bw / 2;
     const ix = at(x0, x1, tc / GO), showI = tc <= GO;
-    const hit = i => { const xi = box[i].x + bw / 2; const d = tc - GO * (xi - x0) / (x1 - x0); return d >= 0 && d < .5; };
+    // KPI summary: once the RIC has acted, one aggregated report goes back over O1 to the SMO and the operator
+    const KS = 4.6, KT = 2.4, tk = tc - KS, kx = at(box[2].x, box[0].x + bw, tk / KT), showK = tk >= 0 && tk <= KT;
+    const hit = i => { const xi = box[i].x + bw / 2; const d = tc - GO * (xi - x0) / (x1 - x0); return (d >= 0 && d < .5) || (i === 0 && tk > KT && tk < KT + .5); };
     // reports: born at the RAN, sent over E2 to the near-real-time RIC, where xApps act on them
     const xr = box[3].x, xric = box[2].x + bw;
     let dots = '', sent = 0, all = 0;
@@ -57,8 +59,9 @@ if (net) {
       box.slice(from, to).map((b, i) => { const mx = (b.x + bw + box[from + i + 1].x) / 2; return `<path class="arrow${cls}" d="M${mx - 4 * dir},${y - 4}L${mx + 4 * dir},${y}L${mx - 4 * dir},${y + 4}"/>`; }).join('');
     const boxes = box.map((b, i) => `<g class="box${hit(i) ? ' hit' : ''}"><rect x="${b.x + .5}" y="${cy - bh / 2}" width="${bw - 1}" height="${bh}" rx="10"/>` +
       `<text x="${b.x + bw / 2}" y="${b.sub ? cy - 3 : cy + 5}" class="bn"${narrow ? ' style="font-size:13px"' : ''}>${b.name}</text>${b.sub ? `<text x="${b.x + bw / 2}" y="${cy + 15}" class="bs">${b.sub}</text>` : ''}</g>`).join('');
+    const kpi = showK ? `<rect class="kpi" x="${(kx - 5).toFixed(1)}" y="${up - 5}" width="10" height="10" rx="2"/>` : '';
     const tok = showI ? `<rect class="tok" x="${(ix - 5).toFixed(1)}" y="${dn - 5}" width="10" height="10" transform="rotate(45 ${ix.toFixed(1)} ${dn})"/>` : '';
-    net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1, 0)}${lane(up, -1, 0, 2, ' o1')}${lane(up, -1, 2)}${dots}${tok}${boxes}</svg>`;
+    net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1, 0)}${lane(up, -1, 0, 2, ' o1')}${lane(up, -1, 2)}${dots}${kpi}${tok}${boxes}</svg>`;
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t0 = null, raf = 0, seen = false;

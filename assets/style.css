@@ -101,10 +101,12 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .fig .tok{fill:var(--signal)}
 .fig .rep{fill:var(--signal)}
 .fig .drop{fill:var(--muted)}
+.fig .kpi{fill:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin-top:var(--s3);font-size:var(--fs-small);color:var(--muted)}
 .legend i{display:inline-block;vertical-align:middle;margin-right:var(--s2)}
 .legend .k-intent{width:9px;height:9px;background:var(--signal);transform:rotate(45deg)}
 .legend .k-dot{width:9px;height:9px;border-radius:50%;background:var(--signal)}
+.legend .k-kpi{width:9px;height:9px;border-radius:2px;background:var(--ink)}
 .legend .k-drop{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .legend .sum{margin-left:auto;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 

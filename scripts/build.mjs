@@ -222,8 +222,8 @@ const add = (path, opts) => pages.push({ path, ...opts });
 </header>
 <figure class="signal">
   <p class="net-intent"><span>Intent</span> <em id="net-goal">Keep video latency under 20 ms</em></p>
-  <div class="fig" id="net" role="img" aria-label="Each new operator intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards to the RIC only the reports that matter to that intent and drops the rest."></div>
-  <figcaption class="legend"><span><i class="k-intent"></i>Intent going down</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report dropped</span><span class="sum" id="net-sum"></span></figcaption>
+  <div class="fig" id="net" role="img" aria-label="Each new operator intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards to the RIC only the reports that matter to that intent and drops the rest. The RIC then sends one aggregated KPI summary back over O1 to the SMO and the operator."></div>
+  <figcaption class="legend"><span><i class="k-intent"></i>Intent</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report dropped</span><span><i class="k-kpi"></i>KPI summary</span><span class="sum" id="net-sum"></span></figcaption>
 </figure>
 <section class="sec"><div class="sec-head"><h2>About</h2></div>
   ${P.about.map(t => `<p class="text">${esc(t)}</p>`).join('\n  ')}
