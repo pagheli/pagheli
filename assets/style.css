@@ -105,7 +105,6 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .legend i{display:inline-block;vertical-align:middle;margin-right:var(--s2)}
 .legend .k-intent{width:9px;height:9px;background:var(--signal);transform:rotate(45deg)}
 .legend .k-dot{width:9px;height:9px;border-radius:50%;background:var(--signal)}
-.legend .k-o1{width:18px;height:0;border-top:1.5px dashed var(--muted)}
 .legend .k-drop{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .legend .sum{margin-left:auto;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 
