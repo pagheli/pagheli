@@ -67,7 +67,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;str
 h1{font-weight:600;font-size:var(--fs-title);line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--s3)}
 h2{font-weight:600;font-size:var(--fs-head);line-height:1.25;letter-spacing:-.01em;margin:0}
 h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
-.lede,.page-head p{font-size:var(--fs-small);color:var(--muted);max-width:var(--measure);text-wrap:pretty}
+.lede,.page-head p{color:var(--muted);max-width:var(--measure);text-wrap:pretty}
 .text{max-width:var(--measure);text-wrap:pretty}
 .text+.text{margin-top:var(--s3)}
 .page-head{margin-bottom:var(--s4)}
