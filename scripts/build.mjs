@@ -146,7 +146,7 @@ function pubCard(p, id, base) {
     p.arxiv && `<a class="act"${link(`https://arxiv.org/abs/${p.arxiv}`)}>${icon('pub')}arXiv</a>`,
     p.arxiv && `<a class="act"${link(`https://arxiv.org/pdf/${p.arxiv}`)}>${icon('file')}PDF</a>`,
     p.techrxiv && `<a class="act"${link(`https://www.techrxiv.org/doi/full/${p.techrxiv}`)}>${icon('pub')}TechRxiv</a>`,
-    p.techrxiv && `<a class="act"${link(`https://www.techrxiv.org/doi/pdf/${p.techrxiv}/?download=true?redirectToLatest=false`)}>${icon('file')}TechRxiv</a>`,
+    p.techrxiv && `<a class="act"${link(`https://www.techrxiv.org/doi/pdf/${p.techrxiv}/?download=true?redirectToLatest=false`)}>${icon('file')}PDF</a>`,
     p.code && `<a class="act"${link(p.code, base)}>${icon('github')}Code</a>`,
     `<button class="act" type="button" data-bib aria-controls="bib-${id}" aria-expanded="false">${icon('copy')}BibTeX</button>`
   ].filter(Boolean).join('');
