@@ -9,7 +9,7 @@
   "photo": "assets/photo.jpg",
   "email": "agheli@ieee.org",
   "cv": "",
-  "tagline": "Tomorrow's networks should carry only the data their intent needs. I work on that shift through intent-based orchestration in Open RAN, carrying high-level intents down to the RAN functions that act on them.",
+  "tagline": "Tomorrow's networks must carry only the data their intent needs. I work on that shift through intent-based orchestration in Open RAN, carrying high-level intents down to the RAN functions that act on them.",
   "about": [
     "I am a research engineer at Orange in Grenoble, France. I designed and lead the development of ib-ORAN, Orange's open-source ns-3 simulator for intent-based orchestration in Open RAN, aligned with O-RAN Alliance and 3GPP specifications. I also work on multi-source fusion for semantic communication as part of the ANR-funded COMSEMA project.",
     "I received my PhD from Sorbonne Université in May 2025 for research at EURECOM with Prof. Marios Kountouris on goal-oriented semantic communication, as part of the ERC-funded SONATA project. Before that I was a research intern at Nokia Bell Labs, a visiting researcher at Linköping University and TU Delft, and built SDR and IoT hardware in university labs and startups."

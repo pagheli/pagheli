@@ -2,7 +2,6 @@
   { "date": "Nov 2026", "text": "Released ib-ORAN 4.0.0, with interfaces and service models aligned with the O-RAN specifications.", "url": "https://github.com/Orange-OpenSource/ns3-iboran" },
   { "date": "Oct 2026", "text": "Wrote “What if networks only transmitted what truly matters?” with Grégoire Lefebvre for Orange Tech Insights.", "url": "#blog" },
   { "date": "2026", "text": "“Intent-Based Orchestration in Open RAN: An ns-3 Simulation Framework” at EuCNC & 6G Summit 2026.", "url": "#publications" },
-  { "date": "2026", "text": "“Pull-Based Query Scheduling for Goal-Oriented Semantic Communication” published in IEEE Transactions on Communications.", "url": "https://doi.org/10.1109/TCOMM.2026.3657444" },
   { "date": "Jul 2025", "text": "Joined Orange in Grenoble as a research engineer.", "url": "" },
   { "date": "May 2025", "text": "Received my PhD from Sorbonne Université, for research done at EURECOM.", "url": "" }
 ]
