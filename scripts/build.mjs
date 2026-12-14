@@ -33,7 +33,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // names that must not break across lines in running text; longest first so "Nokia Bell Labs" wins over "Bell Labs"
 const NOWRAP = ['Prof. Marios Kountouris', 'Linköping University', 'Sorbonne Université', 'Nokia Bell Labs', 'O-RAN Alliance', 'Near-RT RIC', 'Non-RT RIC', 'Bell Labs', 'TU Delft', 'Open RAN', 'ib-ORAN', 'O-RAN', '5G NR', 'ns-3']
   .sort((a, b) => b.length - a.length);
-const NOWRAP_RE = new RegExp(NOWRAP.map(n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+// listed names, plus any hyphenated word (intent-based, high-level), so no line breaks at a hyphen
+const NOWRAP_RE = new RegExp([...NOWRAP.map(n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), '[\\p{L}\\p{N}]+(?:-[\\p{L}\\p{N}]+)+'].join('|'), 'gu');
 const prose = s => esc(s).replace(NOWRAP_RE, m => `<span class="nw">${m}</span>`);
 const icon = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const isExt = u => /^(https?:|mailto:)/i.test(u || '');
