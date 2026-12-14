@@ -5,6 +5,7 @@
     "authors": ["Pouya Agheli", "Grégoire Lefebvre"],
     "type": "conference",
     "venue": "European Conference on Networks and Communications (EuCNC) & 6G Summit",
+    "pages": "553–560",
     "short": "EuCNC & 6G Summit 2026",
     "year": 2026,
     "month": "2026-06",
@@ -44,6 +45,7 @@
     "authors": ["Pouya Agheli", "Tugce Kobal", "François Durand", "Matthew Andrews"],
     "type": "conference",
     "venue": "European Conference on Networks and Communications (EuCNC) & 6G Summit",
+    "pages": "1–6",
     "short": "EuCNC & 6G Summit 2025",
     "year": 2025,
     "month": "2025-06",
@@ -175,7 +177,7 @@
     "volume": "53", "number": "2", "pages": "159–170",
     "short": "AUT JEE",
     "year": 2021,
-    "month": "2021-07",
+    "month": "2021-09",
     "doi": "10.22060/eej.2021.19273.5388",
     "arxiv": "2011.08511"
   }
