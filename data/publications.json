@@ -55,7 +55,7 @@
     "summary": "How status update systems can send only the information that serves the receiver's goal. Introduces a grade-of-effectiveness metric and applies it to push-based filtering and source coding, pull-based query control and scheduling, and an integrated push-and-pull model, for single and multiple agents.",
     "authors": ["Pouya Agheli"],
     "type": "thesis",
-    "venue": "PhD thesis, Sorbonne Université (EURECOM)",
+    "venue": "PhD Thesis, Sorbonne Université",
     "school": "Sorbonne Université",
     "short": "PhD thesis",
     "year": 2025,
