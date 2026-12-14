@@ -134,16 +134,19 @@ function bibtex(p) {
   if (p.pages) f.push(['pages', p.pages.replace('–', '--')]);
   if (p.doi) f.push(['doi', p.doi]);
   if (p.arxiv && p.type === 'preprint') f.push(['eprint', p.arxiv], ['archivePrefix', 'arXiv']);
+  if (p.techrxiv && p.type === 'preprint') f.push(['eprint', p.techrxiv], ['archivePrefix', 'TechRxiv']);
   const kind = { journal: 'article', conference: 'inproceedings', thesis: 'phdthesis' }[p.type] || 'misc';
   // LaTeX needs & escaped in BibTeX fields
   return `@${kind}{${last}${p.year}${word},\n${f.map(([k, v]) => `  ${k} = {${String(v).replace(/&/g, '\\&')}}`).join(',\n')}\n}`;
 }
 function pubCard(p, id, base) {
-  const main = p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : '';
+  const main = p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.techrxiv ? `https://techrxiv.org/doi/full/${p.techrxiv}` : '';
   const acts = [
     p.doi && `<a class="act"${link(`https://doi.org/${p.doi}`)}>${icon('out')}DOI</a>`,
     p.arxiv && `<a class="act"${link(`https://arxiv.org/abs/${p.arxiv}`)}>${icon('pub')}arXiv</a>`,
     p.arxiv && `<a class="act"${link(`https://arxiv.org/pdf/${p.arxiv}`)}>${icon('file')}PDF</a>`,
+    p.techrxiv && `<a class="act"${link(`https://techrxiv.org/doi/full/${p.techrxiv}`)}>${icon('pub')}TechRxiv</a>`,
+    p.techrxiv && `<a class="act"${link(`https://techrxiv.org/doi/pdf/${p.techrxiv}/?download=true?redirectToLatest=false`)}>${icon('file')}TechRxiv</a>`,
     p.code && `<a class="act"${link(p.code, base)}>${icon('github')}Code</a>`,
     `<button class="act" type="button" data-bib aria-controls="bib-${id}" aria-expanded="false">${icon('copy')}BibTeX</button>`
   ].filter(Boolean).join('');
