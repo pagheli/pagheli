@@ -53,6 +53,14 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;str
 .nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--tint) 60%,transparent)}
 .nav a[aria-current=page]{background:var(--tint);color:var(--accent)}
 .nav .count{margin-left:auto;font-variant-numeric:tabular-nums}
+.theme{position:absolute;top:var(--s3);right:var(--s3);width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;padding:0}
+.theme:hover{color:var(--accent);border-color:var(--accent)}
+.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme svg.ic{width:18px;height:18px;grid-area:1/1}
+.theme .ic:last-child{display:none}   /* moon shows in light, sun in dark */
+:root[data-theme=dark] .theme .ic:first-child{display:none}
+:root[data-theme=dark] .theme .ic:last-child{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .ic:first-child{display:none}:root:not([data-theme=light]) .theme .ic:last-child{display:block}}
 .side-foot{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s3)}
 .socials{display:flex;gap:var(--s2);flex-wrap:wrap}
 .socials a{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
@@ -222,6 +230,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
   .nav a svg.ic{width:18px;height:18px}
   .nav .count{display:none}
   .side-foot{display:none}
+  .theme{top:calc(var(--s2) + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
   .main{padding:var(--s4) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s4) max(5vw,16px,env(safe-area-inset-left,0px))}
 }
 @media (max-width:640px){

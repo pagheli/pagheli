@@ -76,6 +76,7 @@ function page({ path, title, description, body, active, type = 'website', ld = '
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
@@ -101,6 +102,7 @@ ${ICONS}
       <span class="avatar">${avatar}</span>
       <span class="me-text"><strong>${esc(P.name)}</strong><span>${esc(P.role)}</span></span>
     </a>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme">${icon('moon')}${icon('sun')}</button>
     <nav class="nav" id="nav" aria-label="Sections">${nav}</nav>
     <div class="side-foot">
       <div class="socials">${socials().map(s => `<a${link(s.url, base)} aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.icon)}</a>`).join('')}</div>

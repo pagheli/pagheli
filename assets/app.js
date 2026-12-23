@@ -2,6 +2,22 @@
 {
 const $ = (s, r = document) => r.querySelector(s);
 
+/* colour theme: follows the system until the visitor picks one; picking the system's own theme clears the choice */
+const themeBtn = $('#theme');
+if (themeBtn) {
+  const root = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)');
+  const now = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
+  const label = () => { const to = now() === 'dark' ? 'light' : 'dark'; themeBtn.setAttribute('aria-label', `Switch to ${to} mode`); themeBtn.title = `Switch to ${to} mode`; };
+  themeBtn.addEventListener('click', () => {
+    const to = now() === 'dark' ? 'light' : 'dark';
+    if (to === (sys.matches ? 'dark' : 'light')) { delete root.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { root.dataset.theme = to; try { localStorage.setItem('theme', to); } catch (e) {} }
+    label();
+  });
+  sys.addEventListener('change', label);
+  label();
+}
+
 /* intent animation on the home page: the intent goes down, only relevant reports come back up */
 const net = $('#net');
 if (net) {
