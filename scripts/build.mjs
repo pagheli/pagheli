@@ -153,7 +153,7 @@ function pubCard(p, id, base) {
   ].filter(Boolean).join('');
   const q = [p.title, p.summary, p.venue, p.short, ...p.authors].join(' ').toLowerCase();
   return `<article class="card" data-type="${esc(p.type)}" data-q="${esc(q)}">
-  <div class="card-top"><span class="badge b-${esc(p.type)}">${TYPES[p.type] || esc(p.type)}</span><span>${esc(p.short)}</span></div>
+  <div class="card-top"><span class="badge b-${esc(p.type)}">${TYPES[p.type] || esc(p.type)}</span></div>
   <h3>${main ? `<a${link(main)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
   ${p.summary ? `<p class="summary">${prose(p.summary)}</p>` : ''}
   <p class="authors">${authorsHtml(p.authors)}</p>
@@ -180,7 +180,7 @@ function projCard(p, base) {
 /* blog */
 const postHref = (p, base) => p.url || `${base}blog/${p.slug}/`;
 const postCard = (p, base) => `<article class="card post-card">
-  <div class="card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.url ? '<span>External</span>' : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.url ? `<span class="badge b-ext">External${icon('out')}</span>` : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
   <h3><a${link(postHref(p, base), base)}>${esc(p.title)}</a></h3>
   <p>${prose(p.summary)}</p>
 </article>`;
@@ -226,6 +226,7 @@ const add = (path, opts) => pages.push({ path, ...opts });
     ${L.scholar ? `<a class="btn primary"${link(L.scholar)}>${icon('scholar')}Google Scholar</a>` : ''}
     ${L.linkedin ? `<a class="btn"${link(L.linkedin)}>${icon('linkedin')}LinkedIn</a>` : ''}
     ${L.github ? `<a class="btn"${link(L.github)}>${icon('github')}GitHub</a>` : ''}
+    ${L.orcid ? `<a class="btn"${link(L.orcid)}>${icon('orcid')}ORCID</a>` : ''}
     ${P.email ? `<a class="btn"${link('mailto:' + P.email)}>${icon('mail')}${esc(P.email)}</a>` : ''}
   </div>
 </header>
@@ -297,7 +298,15 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   const R = D.resume, L = P.links || {};
   // right-column lists: name on one line, place and date in grey below
   const dated = (head, items) => items?.length ? `<section class="sec"><div class="sec-head"><h2>${head}</h2></div><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></section>` : '';
-  const tl = e => `<li><span class="when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${prose(e.text)}</p>` : ''}</div></li>`;
+  // period on two lines, start then end: "Mar – Apr 2025" becomes "Mar 2025 –" / "Apr 2025"
+  const when = period => {
+    const [a, b] = String(period).split(/\s+[–-]\s+/);
+    if (!b) return `<span>${esc(a)}</span>`;
+    const yr = (b.match(/\b(19|20)\d{2}\b/) || [])[0];
+    const start = /\b(19|20)\d{2}\b/.test(a) || !yr ? a : `${a} ${yr}`;
+    return `<span>${esc(start)} –</span><span>${esc(b)}</span>`;
+  };
+  const tl = e => `<li><span class="when">${when(e.period)}</span><div><h3>${esc(e.title)}</h3><div class="org">${esc(e.org)}${e.place ? `<span class="place">, ${esc(e.place)}</span>` : ''}</div>${e.text ? `<p>${prose(e.text)}</p>` : ''}</div></li>`;
   add('resume/', {
     title: `Resume | ${P.name}`,
     description: `Short resume of ${P.name}: ${R.experience.slice(0, 3).map(e => `${e.title} at ${e.org}`).join('; ')}.`,
