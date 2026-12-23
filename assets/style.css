@@ -4,7 +4,7 @@
    COLOUR three base colours: dark #1E1E1E, light #FFFEFA, teal #0097B2; all other shades are mixes of these
    TYPE Poppins throughout, contrast through weight (300 to 600)
    SPACING one scale (4/8/16/24/48); text runs the full content width like the blocks below it
-   LAYOUT two columns, 1188px of content centred with equal side margins (padding sits outside that width, so the feed never shrinks as the window grows): a 288px sidebar card and the feed; equal outer margins left and right; under 900px the sidebar becomes a sticky top bar */
+   LAYOUT two columns, 1280px of content centred with equal side margins (padding sits outside that width, so the feed never shrinks as the window grows): a 288px sidebar card and the feed; equal outer margins left and right; under 900px the sidebar becomes a sticky top bar */
 
 :root{
   color-scheme:light dark;
@@ -40,7 +40,7 @@ a{color:inherit}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* shell: sidebar items share one left edge (avatar, nav icons, socials) */
-.shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;box-sizing:content-box;max-width:1188px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;box-sizing:content-box;max-width:1280px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
 .side{position:sticky;top:var(--s5);height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
 .me{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);text-decoration:none}
 .avatar{width:128px;height:128px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:var(--fs-head);letter-spacing:.02em;flex:none;overflow:hidden;box-shadow:0 0 0 4px var(--tint)}
