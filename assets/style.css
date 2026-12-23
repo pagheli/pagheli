@@ -221,7 +221,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 /* narrow: sidebar becomes a top bar */
 @media (max-width:900px){
   .shell{display:block;max-width:none;padding:0}
-  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--side) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:visible}
+  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--side) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);overflow:visible}
   .me{flex-direction:row;align-items:center;gap:12px}
   .avatar{width:36px;height:36px;font-size:var(--fs-small);box-shadow:none}
   .nav{flex-direction:row;overflow-x:auto;gap:2px;margin:0 -16px;padding:0 16px var(--s2);scrollbar-width:none}
