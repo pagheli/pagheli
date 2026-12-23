@@ -89,7 +89,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .net-intent{margin:0 0 var(--s3);font-size:var(--fs-small);color:var(--ink)}
 .net-intent em{font-style:normal}
 .net-intent span{display:inline-block;margin-right:var(--s2);padding:2px var(--s2);border-radius:6px;background:var(--tint);color:var(--accent);font-weight:500}
-.fig{position:relative;height:104px}
+.fig{position:relative;height:104px;margin:var(--s3) var(--s4)}   /* the drawing sits inset inside the card; card padding and text edges match the other cards */
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig .lane{stroke:var(--line);stroke-width:1.5}
 .fig .arrow{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}
@@ -227,3 +227,4 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
   .card,.signal{padding:var(--s3)}
   .legend .sum{margin-left:0;width:100%}
 }
+@media (max-width:640px){.fig{margin-inline:0}}   /* phones: no inset, the boxes need the width */

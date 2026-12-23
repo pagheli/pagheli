@@ -229,14 +229,14 @@ const add = (path, opts) => pages.push({ path, ...opts });
     ${P.email ? `<a class="btn"${link('mailto:' + P.email)}>${icon('mail')}${esc(P.email)}</a>` : ''}
   </div>
 </header>
-<figure class="signal">
-  <p class="net-intent"><span>Intent</span> <em id="net-goal">Keep video latency under 20 ms</em></p>
-  <div class="fig" id="net" role="img" aria-label="Each new operator intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards to the RIC only the reports that matter to that intent and keeps the rest local. The RIC then sends one aggregated KPI summary back over O1 to the SMO and the operator."></div>
-  <figcaption class="legend"><span><i class="k-intent"></i>Intent</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report filtered</span><span><i class="k-kpi"></i>KPI summary</span><span class="sum" id="net-sum"></span></figcaption>
-</figure>
 <section class="sec"><div class="sec-head"><h2>About</h2></div>
   ${P.about.map(t => `<p class="text">${prose(t)}</p>`).join('\n  ')}
   <div class="chips spaced">${P.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+  <figure class="signal">
+    <p class="net-intent"><span>Intent</span> <em id="net-goal">Keep video latency under 20 ms</em></p>
+    <div class="fig" id="net" role="img" aria-label="Each new operator intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards to the RIC only the reports that matter to that intent and keeps the rest local. The RIC then sends one aggregated KPI summary back over O1 to the SMO and the operator."></div>
+    <figcaption class="legend"><span><i class="k-intent"></i>Intent</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report filtered</span><span><i class="k-kpi"></i>KPI summary</span><span class="sum" id="net-sum"></span></figcaption>
+  </figure>
 </section>
 <section class="sec"><div class="sec-head"><h2>Latest</h2></div>
   <ul class="news">${D.news.map(n => `<li><time>${esc(n.date)}</time>${n.url ? `<a${link(n.url, base)}>${prose(n.text)}</a>` : prose(n.text)}</li>`).join('')}</ul>
