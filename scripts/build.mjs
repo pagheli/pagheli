@@ -182,9 +182,10 @@ function projCard(p, base) {
 /* blog */
 const postHref = (p, base) => p.url || `${base}blog/${p.slug}/`;
 const postCard = (p, base) => `<article class="card post-card">
-  <div class="card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.url ? `<span class="badge b-ext">External${icon('out')}</span>` : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
   <h3><a${link(postHref(p, base), base)}>${esc(p.title)}</a></h3>
   <p>${prose(p.summary)}</p>
+  <div class="acts"><a class="act${p.url ? ' ext' : ''}"${link(postHref(p, base), base)}>${p.url ? `${icon('out')}Read article` : `${icon('blog')}Read post`}</a></div>
 </article>`;
 
 /* structured data */
