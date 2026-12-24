@@ -61,7 +61,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;str
 :root[data-theme=dark] .theme .ic:first-child{display:none}
 :root[data-theme=dark] .theme .ic:last-child{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .ic:first-child{display:none}:root:not([data-theme=light]) .theme .ic:last-child{display:block}}
-.side-foot{margin-top:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.side-foot{margin-top:calc(var(--s5) + var(--s4));display:flex;flex-direction:column;gap:var(--s3)}
 .socials{display:flex;gap:var(--s2);flex-wrap:wrap}
 .socials a{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
 .socials a:hover{color:var(--accent);border-color:var(--accent)}
