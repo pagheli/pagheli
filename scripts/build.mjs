@@ -233,7 +233,7 @@ const add = (path, opts) => pages.push({ path, ...opts });
     ${P.email ? `<a class="btn"${link('mailto:' + P.email)}>${icon('mail')}${esc(P.email)}</a>` : ''}
   </div>
 </header>
-<section class="sec"><div class="sec-head"><h2>About</h2></div>
+<section class="sec panel"><div class="sec-head"><h2>About</h2></div><div class="panel-body">
   ${P.about.map(t => `<p class="text">${prose(t)}</p>`).join('\n  ')}
   <div class="chips spaced">${P.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
   <figure class="signal">
@@ -241,10 +241,10 @@ const add = (path, opts) => pages.push({ path, ...opts });
     <div class="fig" id="net" role="img" aria-label="Each new operator intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards to the RIC only the reports that matter to that intent and keeps the rest local. The RIC then sends one aggregated KPI summary back over O1 to the SMO and the operator."></div>
     <figcaption class="legend"><span><i class="k-intent"></i>Intent</span><span><i class="k-dot"></i>Report forwarded</span><span><i class="k-drop"></i>Report filtered</span><span><i class="k-kpi"></i>KPI summary</span><span class="sum" id="net-sum"></span></figcaption>
   </figure>
-</section>
-<section class="sec"><div class="sec-head"><h2>Latest</h2></div>
+</div></section>
+<section class="sec panel"><div class="sec-head"><h2>Latest</h2></div><div class="panel-body">
   <ul class="news">${D.news.map(n => `<li><time>${esc(n.date)}</time>${n.url ? `<a${link(n.url, base)}>${prose(n.text)}</a>` : prose(n.text)}</li>`).join('')}</ul>
-</section>
+</div></section>
 <section class="sec"><div class="sec-head"><h2>Recent publications</h2><a class="more" href="publications/">All ${D.publications.length} publications</a></div>
   <div class="feed">${recent.map((p, i) => pubCard(p, `h${i}`, base)).join('\n')}</div>
 </section>
@@ -300,7 +300,7 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   const base = '../';
   const R = D.resume, L = P.links || {};
   // right-column lists: name on one line, place and date in grey below
-  const dated = (head, items) => items?.length ? `<section class="sec"><div class="sec-head"><h2>${head}</h2></div><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></section>` : '';
+  const dated = (head, items) => items?.length ? `<section class="sec panel"><div class="sec-head"><h2>${head}</h2></div><div class="panel-body"><ul class="service">${items.map(i => typeof i === 'string' ? `<li>${esc(i)}</li>` : `<li>${esc(i.title)}<span class="when">${[i.place, i.period].filter(Boolean).map(esc).join(', ')}</span></li>`).join('')}</ul></div></section>` : '';
   // period on two lines, start then end: "Mar – Apr 2025" becomes "Mar 2025 –" / "Apr 2025"
   const when = period => {
     const [a, b] = String(period).split(/\s+[–-]\s+/);
@@ -318,18 +318,18 @@ ${D.publications.map((p, i) => p.year === y ? pubCard(p, `p${i}`, base) : '').fi
   ${P.cv ? `<div class="btns"><a class="btn primary"${link(P.cv, base)}>${icon('file')}Download CV (PDF)</a></div>` : ''}</header>
 <div class="cv-grid">
   <div>
-    <section><div class="sec-head"><h2>Experience</h2></div><ul class="tl">${R.experience.map(tl).join('')}</ul></section>
-    <section class="sec"><div class="sec-head"><h2>Education</h2></div><ul class="tl">${R.education.map(tl).join('')}</ul></section>
+    <section class="panel"><div class="sec-head"><h2>Experience</h2></div><div class="panel-body"><ul class="tl">${R.experience.map(tl).join('')}</ul></div></section>
+    <section class="sec panel"><div class="sec-head"><h2>Education</h2></div><div class="panel-body"><ul class="tl">${R.education.map(tl).join('')}</ul></div></section>
   </div>
   <div>
-    <section class="skills">
-      <div class="sec-head"><h2>Skills</h2></div>
+    <section class="panel">
+      <div class="sec-head"><h2>Skills</h2></div><div class="panel-body skills">
       ${R.skills.map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
-    </section>
+    </div></section>
     ${dated('Talks and events', R.events)}
     ${dated('Certificates', R.certificates)}
     ${dated('Service', R.service)}
-    <section class="sec"><div class="sec-head"><h2>Profiles</h2></div><div class="cv-links">${socials().map(s => `<a class="btn"${link(s.url, base)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></section>
+    <section class="sec panel"><div class="sec-head"><h2>Profiles</h2></div><div class="panel-body cv-links">${socials().map(s => `<a class="btn"${link(s.url, base)}>${icon(s.icon)}${esc(s.label)}</a>`).join('')}</div></section>
   </div>
 </div>`
   });

@@ -81,6 +81,13 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .page-head{margin-bottom:var(--s4)}
 .sec{margin-top:var(--s5)}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3);flex-wrap:wrap}
+/* panels: every block of running text sits in a framed card with a header strip; lists of cards keep their own frames */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel>.sec-head{margin:0;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+.panel>.panel-body{padding:var(--s4)}
+.panel .signal{background:var(--bg);border-color:transparent}   /* the figure becomes an inset well inside the About panel */
+.panel .news li::before{background:var(--surface)}
+.sec:not(.panel)>.sec-head{padding-bottom:var(--s2);border-bottom:1px solid var(--line)}   /* card lists: a rule under the heading */
 .more{font-size:var(--fs-small);font-weight:500;color:var(--accent);text-decoration:none}
 .more:hover{text-decoration:underline}
 
@@ -240,3 +247,4 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
   .legend .sum{margin-left:0;width:100%}
 }
 @media (max-width:640px){.fig{margin-inline:0}}   /* phones: no inset, the boxes need the width */
+@media (max-width:640px){.panel>.sec-head,.panel>.panel-body{padding-inline:var(--s3)}}   /* phones: tighter panel padding */
