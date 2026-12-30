@@ -53,8 +53,8 @@ const SECTIONS = [
 ];
 const socials = () => [
   P.links?.scholar && { url: P.links.scholar, label: 'Google Scholar', icon: 'scholar' },
-  P.links?.linkedin && { url: P.links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
   P.links?.github && { url: P.links.github, label: 'GitHub', icon: 'github' },
+  P.links?.linkedin && { url: P.links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
   P.links?.orcid && { url: P.links.orcid, label: 'ORCID', icon: 'orcid' },
   P.email && { url: `mailto:${P.email}`, label: P.email, icon: 'mail' }
 ].filter(Boolean);
@@ -226,7 +226,6 @@ const add = (path, opts) => pages.push({ path, ...opts });
   <p class="lede">${prose(P.tagline)}</p>
   <div class="btns">
     ${L.scholar ? `<a class="btn primary"${link(L.scholar)}>${icon('scholar')}Google Scholar</a>` : ''}
-    ${L.linkedin ? `<a class="btn"${link(L.linkedin)}>${icon('linkedin')}LinkedIn</a>` : ''}
     ${L.github ? `<a class="btn"${link(L.github)}>${icon('github')}GitHub</a>` : ''}
   </div>
 </header>
