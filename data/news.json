@@ -2,6 +2,7 @@
   { "date": "Nov 2026", "text": "Released ib-ORAN 4.0.0, aligned with the O-RAN specifications.", "url": "https://github.com/Orange-OpenSource/ns3-iboran" },
   { "date": "Oct 2026", "text": "Wrote an article with Grégoire Lefebvre for Orange Tech Insights on intent-aware networks.", "url": "#blog" },
   { "date": "Jun 2026", "text": "Presented ib-ORAN at EuCNC & 6G Summit 2026.", "url": "#publications" },
+  { "date": "May 2026", "text": "Filed a patent application with Orange.", "url": "" },
   { "date": "Jul 2025", "text": "Joined Orange as a research engineer.", "url": "" },
   { "date": "May 2025", "text": "Received my PhD from Sorbonne Université for research done at EURECOM.", "url": "" }
 ]
