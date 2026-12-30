@@ -110,8 +110,8 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .btns{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
 .btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:500;font-size:var(--fs-small);color:var(--ink)}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{color:var(--accent-ink);opacity:.88}
+.btn.primary{background:var(--tint);border-color:transparent;color:var(--accent)}   /* same tinted style as the external-link buttons */
+.btn.primary:hover{color:var(--accent);border-color:var(--accent)}
 .btn svg.ic{width:18px;height:18px}
 
 /* intent figure */
@@ -175,7 +175,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .act{display:inline-flex;align-items:center;gap:var(--s2);font:500 var(--fs-small) Poppins,system-ui,sans-serif;padding:var(--s1) 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
 .act:hover{border-color:var(--accent);color:var(--accent)}
 .act svg.ic{width:15px;height:15px}
-.act.ext{background:var(--tint);border-color:transparent;color:var(--accent)}   /* link that leaves the site: same frame, teal tint like the Conference badge */
+.act.ext{background:var(--tint);border-color:transparent;color:var(--accent)}   /* link that leaves the site: same frame, tint like the Conference badge */
 .act.ext:hover{border-color:var(--accent)}
 .bib{margin:var(--s3) 0 0;padding:var(--s3);border-radius:10px;background:var(--well);font-size:var(--fs-small);line-height:1.5;overflow-x:auto;white-space:pre}
 
