@@ -36,9 +36,9 @@ if (net) {
   let geo, shown = -1;
   const layout = () => {
     const W = net.clientWidth, H = net.clientHeight, narrow = W < 560;
-    const st = [['Operator', narrow ? '' : 'business goal'], ['SMO', narrow ? 'rApps' : 'Non-RT RIC, rApps'], [narrow ? 'RIC' : 'Near-RT RIC', 'xApps'], ['RAN', 'dApps']];
+    const st = [[narrow ? 'Goal' : 'Operator', narrow ? '' : 'business goal'], ['SMO', narrow ? 'rApps' : 'Non-RT RIC, rApps'], [narrow ? 'RIC' : 'Near-RT RIC', 'xApps'], ['RAN', 'dApps']];
     // the RIC-to-RAN gap is wider than the others, so reports have room to travel
-    const n = st.length, g0 = narrow ? 10 : 28, bw = Math.min(140, (W - 2 * g0 - Math.max(48, 3 * g0)) / n), bh = Math.min(56, H - 24);
+    const n = st.length, g0 = narrow ? 10 : 28, bw = Math.min(140, (W - 2 * g0 - Math.max(narrow ? 32 : 48, 3 * g0)) / n), bh = Math.min(56, H - 24);
     const g = narrow ? g0 : Math.max(g0, (W - n * bw) / 5), G = W - n * bw - 2 * g, cy = H / 2;
     const gaps = [0, g, g, G];
     let x = 0; const box = st.map((t, i) => ({ x: (x += gaps[i] + (i ? bw : 0)), name: t[0], sub: t[1] }));
@@ -74,7 +74,7 @@ if (net) {
     const lane = (y, dir, from, to = 3, cls = '') => `<line class="lane${cls}" x1="${box[from].x + bw}" x2="${box[to].x}" y1="${y}" y2="${y}"/>` +
       box.slice(from, to).map((b, i) => { const mx = (b.x + bw + box[from + i + 1].x) / 2; return `<path class="arrow${cls}" d="M${mx - 4 * dir},${y - 4}L${mx + 4 * dir},${y}L${mx - 4 * dir},${y + 4}"/>`; }).join('');
     const boxes = box.map((b, i) => `<g class="box${hit(i) ? ' hit' : ''}"><rect x="${b.x + .5}" y="${cy - bh / 2}" width="${bw - 1}" height="${bh}" rx="10"/>` +
-      `<text x="${b.x + bw / 2}" y="${b.sub ? cy - 3 : cy + 5}" class="bn"${narrow ? ' style="font-size:13px"' : ''}>${b.name}</text>${b.sub ? `<text x="${b.x + bw / 2}" y="${cy + 15}" class="bs">${b.sub}</text>` : ''}</g>`).join('');
+      `<text x="${b.x + bw / 2}" y="${b.sub ? cy - 3 : cy + 5}" class="bn">${b.name}</text>${b.sub ? `<text x="${b.x + bw / 2}" y="${cy + 15}" class="bs">${b.sub}</text>` : ''}</g>`).join('');
     const kpi = showK ? `<rect class="kpi" x="${(kx - 5).toFixed(1)}" y="${up - 5}" width="10" height="10" rx="2"/>` : '';
     const tok = showI ? `<rect class="tok" x="${(ix - 5).toFixed(1)}" y="${dn - 5}" width="10" height="10" transform="rotate(45 ${ix.toFixed(1)} ${dn})"/>` : '';
     net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lane(dn, 1, 0)}${lane(up, -1, 0, 2, ' o1')}${lane(up, -1, 2)}${dots}${kpi}${tok}${boxes}</svg>`;
