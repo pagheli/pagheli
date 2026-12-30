@@ -54,8 +54,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .side,.card,.panel,.signal{box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
 
 /* shell: sidebar items share one left edge (avatar, nav icons, socials) */
-.shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;box-sizing:content-box;max-width:1232px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
-.side{position:sticky;top:var(--s5);min-height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
+.shell{--side-cut:64px;display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;box-sizing:content-box;max-width:1232px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
+@media (min-width:901px){.shell{padding-bottom:calc(var(--s5) + var(--side-cut))}}   /* the page ends as far above the window bottom as the shorter sidebar does, so both end level */
+.side{position:sticky;top:var(--s5);min-height:calc(100vh - 2 * var(--s5) - var(--side-cut));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
 .me{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);text-decoration:none}
 .avatar{width:128px;height:128px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:var(--fs-body);letter-spacing:.02em;flex:none;overflow:hidden;box-shadow:0 0 0 4px var(--tint)}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -84,7 +85,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 /* main */
 .main{outline:none}
-.view,.foot{max-width:none}
+.view{max-width:none}
 .loading,.error{color:var(--muted)}
 h1{font-weight:600;font-size:var(--fs-title);line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--s3)}
 h2{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
@@ -236,11 +237,6 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .prose img{max-width:100%;border-radius:12px}
 .back{display:inline-flex;margin-bottom:var(--s4)}
 
-.foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--muted);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
-.foot a{color:var(--muted)}
-/* footer sits outside the page grid, so the sticky sidebar stops level with the last card; it lines up with the feed column */
-.foot-wrap{box-sizing:content-box;max-width:1232px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
-@media (min-width:901px){.foot{margin:0 0 0 calc(288px + var(--s5))}}
 
 /* narrow: sidebar becomes a top bar */
 @media (max-width:900px){

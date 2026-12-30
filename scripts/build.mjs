@@ -115,7 +115,6 @@ ${body}
     </div>
   </main>
 </div>
-<div class="foot-wrap"><footer class="foot"><span>© ${YEAR} ${esc(P.name)}</span></footer></div>
 <script src="${base}assets/app.js?v=${V.js}" defer></script>
 </body>
 </html>
