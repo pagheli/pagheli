@@ -235,7 +235,7 @@ const add = (path, opts) => pages.push({ path, ...opts });
 </header>
 <section class="sec panel"><div class="sec-head"><h2>About</h2></div><div class="panel-body">
   ${P.about.map(t => `<p class="text">${prose(t)}</p>`).join('\n  ')}
-  <div class="chips spaced">${P.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+  ${(P.interests || []).length ? `<div class="chips spaced">${P.interests.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
   <figure class="signal">
     <p class="net-intent"><span>Intent</span> <em id="net-goal">Keep video latency under 20 ms</em></p>
     <div class="fig" id="net" role="img" aria-label="Each new operator intent travels from the SMO through the near-real-time RIC to the RAN. Once it arrives, the RAN forwards to the RIC only the reports that matter to that intent and keeps the rest local. The RIC then sends one aggregated KPI summary back over O1 to the SMO and the operator."></div>
