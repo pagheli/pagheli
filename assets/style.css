@@ -55,7 +55,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 /* shell: sidebar items share one left edge (avatar, nav icons, socials) */
 .shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;box-sizing:content-box;max-width:1232px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
-.side{position:sticky;top:var(--s5);max-height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
+.side{position:sticky;top:var(--s5);min-height:calc(100vh - 2 * var(--s5));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-y:auto}
 .me{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);text-decoration:none}
 .avatar{width:128px;height:128px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:var(--fs-body);letter-spacing:.02em;flex:none;overflow:hidden;box-shadow:0 0 0 4px var(--tint)}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -75,10 +75,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root[data-theme=dark] .theme .ic:first-child{display:none}
 :root[data-theme=dark] .theme .ic:last-child{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .ic:first-child{display:none}:root:not([data-theme=light]) .theme .ic:last-child{display:block}}
-.side-foot{margin-top:calc(var(--s5) + var(--s4));display:flex;flex-direction:column;gap:var(--s3)}
+.side-foot{margin-top:auto;padding-top:calc(var(--s5) + var(--s4));display:flex;flex-direction:column;gap:var(--s3)}
 .socials{display:flex;gap:var(--s2);flex-wrap:wrap}
 .socials a{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
 .socials a:hover{color:var(--accent);border-color:var(--accent)}
+.side-copy{font-size:var(--fs-small);color:var(--muted);padding-top:var(--s3);border-top:1px solid var(--line)}
 .side-loc{font-size:var(--fs-small);color:var(--muted);display:flex;gap:var(--s2);align-items:center}
 .side-loc svg.ic{width:16px;height:16px}
 
@@ -238,11 +239,12 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 
 .foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--muted);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
 .foot a{color:var(--muted)}
+@media (min-width:901px){.foot{display:none}}   /* laptops: the copyright sits at the foot of the sidebar, so the last card ends level with the sidebar */
 
 /* narrow: sidebar becomes a top bar */
 @media (max-width:900px){
   .shell{display:block;max-width:none;padding:0}
-  .side{position:sticky;top:0;z-index:10;height:auto;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--side) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);overflow:visible}
+  .side{position:sticky;top:0;z-index:10;height:auto;min-height:0;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--side) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);overflow:visible}
   .me{flex-direction:row;align-items:center;gap:12px}
   .avatar{width:36px;height:36px;font-size:var(--fs-small);box-shadow:none}
   .nav{flex-direction:row;overflow-x:auto;gap:2px;margin:0 -16px;padding:0 16px var(--s2);scrollbar-width:none}

@@ -107,6 +107,7 @@ ${ICONS}
     <div class="side-foot">
       <div class="socials">${socials().map(s => `<a${link(s.url, base)} aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.icon)}</a>`).join('')}</div>
       ${P.location ? `<p class="side-loc">${icon('pin')}<span>${esc(P.location)}</span></p>` : ''}
+      <p class="side-copy">© ${YEAR} ${esc(P.name)}</p>
     </div>
   </aside>
   <main class="main" id="main">
