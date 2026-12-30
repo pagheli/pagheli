@@ -230,8 +230,6 @@ const add = (path, opts) => pages.push({ path, ...opts });
     ${L.scholar ? `<a class="btn primary"${link(L.scholar)}>${icon('scholar')}Google Scholar</a>` : ''}
     ${L.linkedin ? `<a class="btn"${link(L.linkedin)}>${icon('linkedin')}LinkedIn</a>` : ''}
     ${L.github ? `<a class="btn"${link(L.github)}>${icon('github')}GitHub</a>` : ''}
-    ${L.orcid ? `<a class="btn"${link(L.orcid)}>${icon('orcid')}ORCID</a>` : ''}
-    ${P.email ? `<a class="btn"${link('mailto:' + P.email)}>${icon('mail')}${esc(P.email)}</a>` : ''}
   </div>
 </header>
 <section class="sec panel"><div class="sec-head"><h2>About</h2></div><div class="panel-body">
