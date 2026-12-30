@@ -1,25 +1,32 @@
 /* VOICE work: a researcher's homepage read by colleagues, recruiters and students
    IDEA a lab notebook feed: one quiet sidebar of sections, one column of entries, like a publication list kept current
    PICTURE the semantic-filtering signal: a source waveform, the few updates actually sent, and the receiver's held view
-   COLOUR three base colours: dark #1E1E1E, light #FFFEFA, teal #0097B2; all other shades are mixes of these
+   COLOUR two colours, navy #013B5D and cream #F5F3EC, with orange #FF751F as a graphics-only highlight; glass cards over soft glows
    TYPE Poppins throughout, contrast through weight (300 to 600)
    SPACING one scale (4/8/16/24/48); text runs the full content width like the blocks below it
    LAYOUT two columns, 1232px of content centred with equal side margins (padding sits outside that width, so the feed never shrinks as the window grows): a 288px sidebar card and the feed; equal outer margins left and right; under 900px the sidebar becomes a sticky top bar */
 
 :root{
   color-scheme:light dark;
-  /* three base colours: dark #1E1E1E, light #FFFEFA, accent #0097B2.
-     every other value below is a mix of these (percentages in comments) */
-  --bg:light-dark(#f2f1ed,#1e1e1e);       /* light: dark 6%, so the light cards stand off the page */
-  --surface:light-dark(#fffefa,#252525);   /* dark: light 3% */
-  --side:light-dark(#f8f7f3,#272727);      /* dark 3% / light 4% */
-  --ink:light-dark(#1e1e1e,#fffefa);
-  --muted:light-dark(#626160,#a5a4a2);     /* dark 70% / light 60% */
-  --line:light-dark(#e4e3e0,#3e3d3d);      /* dark 12% / light 14% */
-  --signal:#0097b2;                        /* graphics: chart, dots */
-  --accent:light-dark(#08798d,#0097b2);    /* text and fills: accent 75% + dark on light, 4.5:1 on the page and 5:1 on cards */
-  --accent-ink:light-dark(#fffefa,#1e1e1e);/* text on accent fills */
-  --tint:light-dark(#e0f2f1,#17393f);      /* accent 12% / 22% */
+  /* two colours build everything: navy #013B5D and cream #F5F3EC; orange #FF751F is the one highlight, for graphics only (never text).
+     light theme: cream page, black text, navy accents; dark theme: navy page, cream text. Cards are frosted glass over soft glows of the other colour. */
+  --n:#013b5d;--c:#f5f3ec;--o:#ff751f;
+  --bg:light-dark(var(--c),var(--n));
+  --ink:light-dark(#1e1e1e,var(--c));                  /* text: black on cream, cream on navy */
+  --muted:light-dark(#5f5e5b,#acbcc1);                 /* black 68% + cream (5.9:1) / cream 70% + navy (6:1) */
+  --line:light-dark(color-mix(in srgb,var(--n) 13%,transparent),color-mix(in srgb,var(--c) 16%,transparent));
+  --glass:light-dark(color-mix(in srgb,var(--c) 58%,transparent),color-mix(in srgb,var(--c) 7%,transparent));
+  --surface:var(--glass);
+  --side:var(--glass);
+  --well:light-dark(color-mix(in srgb,var(--n) 5%,transparent),color-mix(in srgb,var(--c) 5%,transparent));   /* recessed areas inside glass */
+  --solid:light-dark(color-mix(in srgb,var(--n) 3%,var(--c)),color-mix(in srgb,var(--c) 9%,var(--n)));        /* opaque fill where things pass behind */
+  --glow:light-dark(color-mix(in srgb,var(--n) 16%,transparent),color-mix(in srgb,var(--c) 11%,transparent));
+  --shadow:light-dark(0 12px 32px -16px color-mix(in srgb,var(--n) 30%,transparent),0 12px 32px -16px color-mix(in srgb,var(--n) 80%,#000));
+  --hi:light-dark(color-mix(in srgb,#fff 70%,transparent),color-mix(in srgb,var(--c) 12%,transparent));         /* top highlight on glass */
+  --signal:var(--o);                                   /* graphics only: animation, status dots, timeline dots */
+  --accent:light-dark(var(--n),var(--c));              /* navy for links, labels and fills on light (10.6:1); cream on navy */
+  --accent-ink:light-dark(var(--c),var(--n));          /* text on filled buttons and badges */
+  --tint:light-dark(color-mix(in srgb,var(--n) 8%,transparent),color-mix(in srgb,var(--c) 11%,transparent));
   --r:14px;
   /* type scale, three sizes: title 34-48 (page titles only); 16 (all headings, card titles and running text; headings set apart by weight 600); 14 (everything secondary: meta, labels, buttons, card details) */
   /* spacing scale: 4 tight lines, 8 inside groups, 16 between paragraphs and items, 24 between blocks, 48 between sections */
@@ -33,11 +40,18 @@
 [hidden]{display:none!important}
 .nw{white-space:nowrap}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:400 var(--fs-body)/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* backdrop: two soft glows of the opposite colour, fixed, so the frosted cards have something to blur */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42vmax 42vmax at 88% 6%,var(--glow),transparent 70%),radial-gradient(38vmax 38vmax at 4% 96%,var(--glow),transparent 70%),radial-gradient(26vmax 26vmax at 55% 55%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 70%)}
+/* frosted glass: the sidebar, cards, panels and the figure */
+.side,.card,.panel,.signal,.search,.seg,.btn:not(.primary),.socials a,.theme{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.side,.card,.panel,.signal{box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
 
 /* shell: sidebar items share one left edge (avatar, nav icons, socials) */
 .shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--s5);align-items:start;box-sizing:content-box;max-width:1232px;margin:0 auto;padding:var(--s5) max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
@@ -85,8 +99,8 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .panel>.sec-head{margin:0;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
 .panel>.panel-body{padding:var(--s4)}
-.panel .signal{background:var(--bg);border-color:transparent}   /* the figure becomes an inset well inside the About panel */
-.panel .news li::before{background:var(--surface)}
+.panel .signal{background:var(--well);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}   /* the figure becomes an inset well inside the About panel */
+.panel .news li::before{background:var(--solid)}
 .sec:not(.panel)>.sec-head{padding-bottom:var(--s2);border-bottom:1px solid var(--line)}   /* card lists: a rule under the heading */
 .more{font-size:var(--fs-small);font-weight:500;color:var(--accent);text-decoration:none}
 .more:hover{text-decoration:underline}
@@ -96,7 +110,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:500;font-size:var(--fs-small);color:var(--ink)}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{color:var(--accent-ink);background:var(--signal);border-color:var(--signal)}
+.btn.primary:hover{color:var(--accent-ink);opacity:.88}
 .btn svg.ic{width:18px;height:18px}
 
 /* intent figure */
@@ -110,7 +124,7 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .fig .arrow{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}
 .fig .lane.o1{stroke-dasharray:4 5}
 .fig .arrow.o1{opacity:.35}
-.fig .box rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5;transition:stroke .2s,fill .2s}
+.fig .box rect{fill:var(--solid);stroke:var(--line);stroke-width:1.5;transition:stroke .2s,fill .2s}
 .fig .box.hit rect{stroke:var(--signal);fill:var(--tint)}
 .fig .bn{text-anchor:middle;font-size:var(--fs-small);font-weight:500;fill:var(--ink)}
 .fig .bs{text-anchor:middle;font-size:var(--fs-small);fill:var(--muted)}
@@ -162,13 +176,13 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .act svg.ic{width:15px;height:15px}
 .act.ext{background:var(--tint);border-color:transparent;color:var(--accent)}   /* link that leaves the site: same frame, teal tint like the Conference badge */
 .act.ext:hover{border-color:var(--accent)}
-.bib{margin:var(--s3) 0 0;padding:var(--s3);border-radius:10px;background:var(--side);font-size:var(--fs-small);line-height:1.5;overflow-x:auto;white-space:pre}
+.bib{margin:var(--s3) 0 0;padding:var(--s3);border-radius:10px;background:var(--well);font-size:var(--fs-small);line-height:1.5;overflow-x:auto;white-space:pre}
 
 /* publications: year labels sit above their cards, on the same left edge as the page text */
 .toolbar{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin-bottom:var(--s5)}
-.seg{display:flex;gap:var(--s1);padding:var(--s1);border-radius:12px;background:var(--side);border:1px solid var(--line);flex-wrap:wrap}
+.seg{display:flex;gap:var(--s1);padding:var(--s1);border-radius:12px;background:var(--glass);border:1px solid var(--line);flex-wrap:wrap}
 .seg button{font:500 var(--fs-small) Poppins,system-ui,sans-serif;border:0;background:transparent;color:var(--muted);padding:var(--s2) 12px;border-radius:9px;cursor:pointer;min-height:36px}
-.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button[aria-pressed=true]{background:var(--solid);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .seg button span{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:var(--s1);font-weight:400}
 .search{flex:1 1 220px;font:400 var(--fs-body) Poppins,system-ui,sans-serif;padding:var(--s2) var(--s3);border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
 .search:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
@@ -215,8 +229,8 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 .prose h3{margin:var(--s4) 0 var(--s2)}
 .prose p,.prose ul,.prose ol,.prose blockquote,.prose pre{margin:0 0 var(--s3)}
 .prose a{color:var(--accent)}
-.prose code{font-size:var(--fs-small);background:var(--side);padding:2px 6px;border-radius:6px}
-.prose pre{background:var(--side);padding:var(--s3);border-radius:12px;overflow-x:auto;font-size:var(--fs-small);line-height:1.5}
+.prose code{font-size:var(--fs-small);background:var(--well);padding:2px 6px;border-radius:6px}
+.prose pre{background:var(--well);padding:var(--s3);border-radius:12px;overflow-x:auto;font-size:var(--fs-small);line-height:1.5}
 .prose pre code{background:none;padding:0}
 .prose blockquote{border-left:3px solid var(--accent);padding:2px 0 2px var(--s3);color:var(--muted)}
 .prose img{max-width:100%;border-radius:12px}
