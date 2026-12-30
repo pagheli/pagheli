@@ -88,6 +88,10 @@ function page({ path, title, description, body, active, type = 'website', ld = '
 ${P.photo ? `<meta property="og:image" content="${esc(abs(P.photo))}">\n<meta property="og:image:alt" content="Portrait of ${esc(P.name)}">` : ''}
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#013b5d" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
