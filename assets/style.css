@@ -79,7 +79,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .socials{display:flex;gap:var(--s2);flex-wrap:wrap}
 .socials a{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
 .socials a:hover{color:var(--accent);border-color:var(--accent)}
-.side-copy{font-size:var(--fs-small);color:var(--muted);padding-top:var(--s3);border-top:1px solid var(--line)}
 .side-loc{font-size:var(--fs-small);color:var(--muted);display:flex;gap:var(--s2);align-items:center}
 .side-loc svg.ic{width:16px;height:16px}
 
@@ -239,7 +238,9 @@ h3{font-weight:600;font-size:var(--fs-body);line-height:1.35;margin:0}
 
 .foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--muted);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
 .foot a{color:var(--muted)}
-@media (min-width:901px){.foot{display:none}}   /* laptops: the copyright sits at the foot of the sidebar, so the last card ends level with the sidebar */
+/* footer sits outside the page grid, so the sticky sidebar stops level with the last card; it lines up with the feed column */
+.foot-wrap{box-sizing:content-box;max-width:1232px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) var(--s5) max(5vw,16px,env(safe-area-inset-left,0px))}
+@media (min-width:901px){.foot{margin:0 0 0 calc(288px + var(--s5))}}
 
 /* narrow: sidebar becomes a top bar */
 @media (max-width:900px){

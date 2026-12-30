@@ -107,16 +107,15 @@ ${ICONS}
     <div class="side-foot">
       <div class="socials">${socials().map(s => `<a${link(s.url, base)} aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.icon)}</a>`).join('')}</div>
       ${P.location ? `<p class="side-loc">${icon('pin')}<span>${esc(P.location)}</span></p>` : ''}
-      <p class="side-copy">© ${YEAR} ${esc(P.name)}</p>
     </div>
   </aside>
   <main class="main" id="main">
     <div class="view">
 ${body}
     </div>
-    <footer class="foot"><span>© ${YEAR} ${esc(P.name)}</span></footer>
   </main>
 </div>
+<div class="foot-wrap"><footer class="foot"><span>© ${YEAR} ${esc(P.name)}</span></footer></div>
 <script src="${base}assets/app.js?v=${V.js}" defer></script>
 </body>
 </html>
